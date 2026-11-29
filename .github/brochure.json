@@ -1,0 +1,60 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "kind": "tool",
+  "tagline": "Clicks stopped working? Press Ctrl+Alt+U.",
+  "summary": "Unstuck gets a frozen Windows desktop working again without a restart: it releases stuck keys and mouse buttons, kills hung and runaway apps, and restarts a hung Explorer, in about three seconds.",
+  "pitchTitle": "Fix a dead mouse without rebooting",
+  "pitch": [
+    "Sometimes Windows stops reacting to the mouse while the keyboard still works. A key or mouse button whose release never arrived, a hung app holding mouse capture, a runaway process, a hung Explorer or a global mouse hook can each cause it, and the usual fix is a restart that throws away everything you had open.",
+    "Unstuck checks for every one of those causes and fixes what it finds. Press **Ctrl+Alt+Break** or **Ctrl+Alt+U** from any app, and a few seconds later you get a short report of what was held, what was killed and what was restarted.",
+    "It is careful by design. It never kills Windows system processes, terminals, shells, editors, Task Manager or whatever launched it, it only restarts Explorer instead of killing it, and it acts only on your own desktop session. A `check` mode lists exactly what it would do and changes nothing.",
+    "Installing takes a minute and needs neither admin rights nor .NET: a per-user installer adds a small tray app that starts with Windows and listens for the hotkeys."
+  ],
+  "audience": [
+    { "title": "Anyone whose clicks suddenly die", "text": "Get the desktop back with one keyboard shortcut instead of a forced restart." },
+    { "title": "Gamers and overlay users", "text": "Close the overlays that can sit invisibly on top and swallow clicks, such as Overwolf, Steam, NVIDIA, Xbox Game Bar and Discord." },
+    { "title": "Multi-monitor power users", "text": "Restart the global mouse hooks (DisplayFusion, PowerToys) that are a known cause of clicks dying while the keyboard keeps working." }
+  ],
+  "features": [
+    { "title": "Releases stuck input", "text": "Cancels mouse capture, releases every mouse button, both sides of Shift, Ctrl, Alt and Win and any other held key, and clears Sticky Keys latches, without ever clicking the right button." },
+    { "title": "Stops what went off the rails", "text": "Kills apps still *Not Responding* after a 2-second re-check, a process using over 40% of RAM, and a process using over 70% of the CPU." },
+    { "title": "Fixes the shell", "text": "Restarts Explorer when it is hung or missing, and restarts DisplayFusion, whose mouse hook can swallow every click." },
+    { "title": "Global hotkeys and a tray app", "text": "**Ctrl+Alt+Break** and **Ctrl+Alt+U** work from any app with nothing to set up, and you can add your own extra hotkey from the tray menu." },
+    { "title": "Report only, when you want it", "text": "`unstuck.bat check` lists what it would release, kill or restart and changes nothing." },
+    { "title": "Extra options for hard cases", "text": "Combine plain-word options: `hooks` restarts PowerToys, `overlays` closes overlay apps, `explorer` forces a shell restart, `all` does all three." },
+    { "title": "Tells you what it cannot fix", "text": "A gamepad trigger whose release never arrived, for example, is named in the report so you know to press it on the controller." },
+    { "title": "A record of every run", "text": "Each run's report is saved, with past runs appended to a history log, and the tray menu shows the last one." }
+  ],
+  "stepsTitle": "Set up once, recover in seconds",
+  "steps": [
+    { "title": "Install", "text": "Run `Unstuck-Setup-v<N>.exe` from the latest release; no admin rights or .NET needed." },
+    { "title": "Keep the tray app", "text": "Leave **Start the Unstuck tray app when Windows starts** ticked so the hotkeys are always ready." },
+    { "title": "When clicks stop", "text": "Press **Ctrl+Alt+Break** or **Ctrl+Alt+U**, from any app." },
+    { "title": "Read the report", "text": "A summary lists what was released, killed or restarted, and anything you need to do by hand." }
+  ],
+  "quickstart": {
+    "title": "Run it without installing",
+    "text": "Clone or download the repo. If the mouse is dead, press Win+R, type the full path to `unstuck.bat` and press Enter.",
+    "lang": "shell",
+    "code": "unstuck.bat\nunstuck.bat check\nunstuck.bat overlays explorer"
+  },
+  "stack": ["PowerShell 5.1", "C#", ".NET 10", "WPF", "Inno Setup"],
+  "ecosystem": {
+    "text": "The tray app's settings can be edited in MindAttic Vault, and with MindAttic.Scheduler installed its job starts the tray app at sign-in. Unstuck also ships a `/unstuck` command for Claude Code that runs the same script and summarizes the result.",
+    "related": [
+      { "name": "MindAttic.Vault", "text": "Settings for every app, including Unstuck's extra hotkey" },
+      { "name": "MindAttic.Scheduler", "text": "Starts the tray app at sign-in" },
+      { "name": "ProcessLogger", "text": "Find out which process stole focus, after the fact" }
+    ]
+  },
+  "status": {
+    "stage": "Released",
+    "headline": "Version 3 is out",
+    "text": "Unstuck v3 is published on GitHub Releases as a per-user installer and does its job. The remaining milestone work is housekeeping: moving the owner's own deployment to the shared standard location.",
+    "milestone": "Unstuck v3 released and deployed from one standard location."
+  },
+  "callToAction": "Never reboot for a dead mouse again",
+  "links": [
+    { "label": "Download the latest release", "url": "https://github.com/mindattic/Unstuck/releases/latest" }
+  ]
+}

@@ -61,8 +61,8 @@ _Nothing recorded yet._
 | UNS-T38 | 2026-11-26 | feature | open | Repoint the remaining C:\Apps\Unstuck mentions to R:\MindAttic\Apps\Unstuck: docs/tray-app.md (paths table) and UnstuckTaskbar/Recovery/UnstuckRunner.cs (doc comment); the run menu itself already landed in 1322fbb (MAT-T303). Outcome: no file outside artifacts/ names C:\Apps\Unstuck | — |
 | UNS-T39 | 2026-11-26 | chore | open | Delete the old C:\Apps\Unstuck install now that R:\MindAttic\Apps\Unstuck runs from both Debug and Release. Outcome: the folder is gone | — |
 | UNS-T40 | 2026-11-27 | feature | open | Unstuck runs only from R:; no C: path or folder left | — |
-| UNS-T41 | 2026-11-27 | feature | open | Code and docs name R:\MindAttic\Apps\Unstuck, not C:\Apps\Unstuck | — |
-| UNS-T42 | 2026-11-27 | feature | open | The old C:\Apps\Unstuck folder is deleted | — |
+| UNS-T41 | 2026-11-27 | feature | open | Every reference in code and docs points at the R: install | — |
+| UNS-T42 | 2026-11-27 | feature | open | No C: install of Unstuck is left on the machine | — |
 | UNS-T43 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | c322d71 |
 | UNS-T44 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
 | UNS-T45 | 2026-11-30 | feature | closed | unstuck.ps1 gets a frozen desktop working in about three seconds | built |

@@ -10,6 +10,8 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+In `docs/ECOSYSTEM.md` Unstuck is a **product** (an app): it uses the platform for settings, scheduling, UI and shipping and owns none of those concerns.
+
 Unstuck gets a Windows desktop working again when clicks stop doing anything, in about three seconds, without a
 restart. One keystroke from any app runs `unstuck.ps1`, which releases stuck input, kills hung or runaway apps,
 restarts a hung Explorer and DisplayFusion, and reports what it did. A tray app holds the hotkeys; an installer puts
@@ -56,11 +58,11 @@ it on anyone's machine. v3 is released; the finished product is v3 running only 
   Evidence: v3 on GitHub Releases, 2026-11-19.
 
 ### E4. R: cutover — UNS-T40 — MS-75
-#### F4.1 Repoint C: paths — UNS-T41 — MS-75
+#### F4.1 Everything points at R: — UNS-T41 — MS-75
 - **No file names C:\Apps\Unstuck** — UNS-T38 — MS-75
   Acceptance: Given the repo outside `artifacts/`, when searched, then nothing names `C:\Apps\Unstuck`
   (`docs/tray-app.md`, `UnstuckTaskbar/Recovery/UnstuckRunner.cs` and the BIBLE today).
-#### F4.2 Remove the C: install — UNS-T42 — MS-75
+#### F4.2 No C: install left — UNS-T42 — MS-75
 - **Delete the old install** — UNS-T39 — MS-75
   Acceptance: `C:\Apps\Unstuck` does not exist, and Ctrl+Alt+U still shows the recovery report.
 
@@ -70,6 +72,7 @@ it on anyone's machine. v3 is released; the finished product is v3 running only 
 - Whole-number releases, tag `v<N>`.
 
 ## 6. Interfaces and dependencies
+Platform concerns it uses (`docs/ECOSYSTEM.md`): settings — **MindAttic.Vault** (tray settings); scheduled jobs — **MindAttic.Scheduler** (logon start); UI controls — **MindAttic.Components** (WPF); shipping — the shared run menu (`run.ps1` to R:).
 - **MindAttic.Vault** (tray settings), **MindAttic.Scheduler** (logon start), **MindAttic.Components.Wpf**.
 - The `/unstuck` command in every MindAttic CLI runs the same script.
 
@@ -81,3 +84,4 @@ it on anyone's machine. v3 is released; the finished product is v3 running only 
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from BIBLE, RELEASE, the code and the ticket history; MS-75 confirmed as the finished product | MAT-T394 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 2 renamed, 0 buckets, 0 requires added, 2 cross-repo tasks re-seated (UNS-T38 from MAT-T290, UNS-T39 from MAT-T261, related links kept) | MAT-T465 |

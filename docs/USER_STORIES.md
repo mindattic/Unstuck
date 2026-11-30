@@ -63,3 +63,13 @@ _Nothing recorded yet._
 | UNS-T40 | 2026-11-27 | feature | open | Unstuck runs only from R:; no C: path or folder left | — |
 | UNS-T41 | 2026-11-27 | feature | open | Code and docs name R:\MindAttic\Apps\Unstuck, not C:\Apps\Unstuck | — |
 | UNS-T42 | 2026-11-27 | feature | open | The old C:\Apps\Unstuck folder is deleted | — |
+| UNS-T43 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | c322d71 |
+| UNS-T44 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
+| UNS-T45 | 2026-11-30 | feature | closed | unstuck.ps1 gets a frozen desktop working in about three seconds | built |
+| UNS-T46 | 2026-11-30 | feature | closed | Release input, kill hung apps, restart Explorer and DisplayFusion, report | built |
+| UNS-T47 | 2026-11-30 | feature | closed | System processes, terminals, shells, editors, Claude, Task Manager and the launcher are never killed; Explorer is only restarted | built: unstuck.ps1, BIBLE UNS-LAW-1 |
+| UNS-T48 | 2026-11-30 | feature | closed | unstuck check reports what it would do and changes nothing; every run keeps last-run.txt and history.log | built: unstuck.ps1 check mode, BIBLE UNS-LAW-4 |
+| UNS-T49 | 2026-11-30 | feature | closed | One keystroke from any app runs the recovery | built |
+| UNS-T50 | 2026-11-30 | feature | closed | Ctrl+Alt+Break, Ctrl+Alt+U and a user hotkey | built |
+| UNS-T51 | 2026-11-30 | feature | closed | Anyone can install it; whole-number releases on GitHub | built |
+| UNS-T52 | 2026-11-30 | feature | closed | Inno Setup installer and GitHub Releases v1-v3 | built |

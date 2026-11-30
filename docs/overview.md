@@ -20,6 +20,10 @@ Actions:
 No runaway process found.
 ```
 
+## Scope
+
+The complete product, built or not, is written down in [SPEC.md](SPEC.md): every epic, feature and story, each marked built or with the milestone that delivers it, plus what is never in the product. The current finish line is [RELEASE.md](RELEASE.md).
+
 ## Install
 
 1. Download **`Unstuck-Setup-v<N>.exe`** from the [latest release](https://github.com/mindattic/Unstuck/releases/latest) and run it.

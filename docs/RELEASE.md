@@ -16,9 +16,9 @@ hung or runaway processes and restarts a hung Explorer, with a tray app and two 
 - **Milestone:** MS-75, "Unstuck v3 released, deployed only from R:"
 - **Published means:** `Unstuck-Setup-v3.exe` on GitHub Releases (published 2026-11-19), and the owner's own
   copy at `R:\MindAttic\Apps\Unstuck\{Debug,Release}`.
-- **The natural stopping point:** v3 is released and does its job. The only loose end is the R: cutover: code
-  and docs still name `C:\Apps\Unstuck`, and the old install folder still exists. Once those are gone, Unstuck
-  is done.
+- **The natural stopping point:** v3 is released and does its job. The R: cutover is done (UNS-T38, UNS-T39):
+  nothing names `C:\Apps\Unstuck` but the installer's v1 cleanup, and the old folder is gone. What is left is the
+  owner's sign-off (check 3).
 
 ## 3. Done when (acceptance checks)
 1. build — the UnstuckTaskbar solution builds clean on main.

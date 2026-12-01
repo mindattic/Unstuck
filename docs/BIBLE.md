@@ -49,8 +49,8 @@ Inherits `MindAttic.HouseRules.md` by reference.
 5. Releases are whole numbers: tag `v<N>`. {#UNS-LAW-5}
 
 ## 6. Verified state {#UNS-§6}
-v1–v3 on GitHub Releases (latest v3, 2026-11-19); both hotkeys; installer; deployed on R: (1322fbb). Some code
-and docs still name `C:\Apps\Unstuck`.
+v1–v3 on GitHub Releases (latest v3, 2026-11-19); both hotkeys; installer; deployed only on R: (1322fbb). No code
+or doc names `C:\Apps\Unstuck` but the installer's v1 cleanup, and the old folder is gone (UNS-T38, UNS-T39).
 
 ## 7. Active frontier {#UNS-§7}
 `docs/RELEASE.md` — milestone MS-75 "Unstuck v3 on R:".

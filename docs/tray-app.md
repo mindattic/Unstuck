@@ -74,7 +74,7 @@ does nothing. A run that takes longer than 90 seconds is stopped.
 
 | What | Where |
 |---|---|
-| App and installed script | `%LOCALAPPDATA%\Programs\Unstuck\` (installer) or `C:\Apps\Unstuck\` (from source) |
+| App and installed script | `%LOCALAPPDATA%\Programs\Unstuck\` (installer) or `R:\MindAttic\Apps\Unstuck\{Debug,Release}\` (from source, `run.ps1`) |
 | Settings | `%LOCALAPPDATA%\MindAttic\UnstuckTaskbar\settings.json` |
 | Reports | `%LOCALAPPDATA%\MindAttic\Unstuck\last-run.txt` and `history.log` |
 | Start at sign-in | The `Unstuck` value under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, or with MindAttic.Scheduler, Task Scheduler → `\MindAttic\Scheduler\UnstuckTaskbar` |

@@ -51,20 +51,27 @@ it on anyone's machine. v3 is released; the finished product is v3 running only 
 - **S2.1.2 Set an alternate hotkey** — UNS-T34 — built
 - **S2.1.3 Ctrl+Alt+U always works** — UNS-T35 — built
 
+- **Membrane: the tray app runs as one** — UNS-T55 — built. Evidence: c3727f3 (`App.xaml.cs`): one single-instance
+  root joins the hotkeys and settings to the recovery script and the startup housekeeping.
+
 ### E3. Install and release — UNS-T51 — built
 #### F3.1 Installer and releases — UNS-T52 — built
 - **S3.1.1 One-click release download** — UNS-T32 — built
 - **S3.1.2 Inno Setup installer** — UNS-T36 — built
   Evidence: v3 on GitHub Releases, 2026-11-19.
+- **S3.1.3 Build settings and run menu** — UNS-T53 — built. Evidence: 1322fbb (`run.ps1`, `Directory.Build.props`).
+- **S3.1.4 The installed app keeps its shortcut** — UNS-T54 — built. Evidence: 09d402d (`StartupRegistrar.cs`).
+- **One feature per test file (debt)** — UNS-T56 — built. Evidence: 0ac301c.
 
 ### E4. R: cutover — UNS-T40 — MS-75
 #### F4.1 Everything points at R: — UNS-T41 — MS-75
-- **No file names C:\Apps\Unstuck** — UNS-T38 — MS-75
+- **No file names C:\Apps\Unstuck** — UNS-T38 — built. Evidence: 27bdd92; the installer keeps its v1 cleanup of the old folder.
   Acceptance: Given the repo outside `artifacts/`, when searched, then nothing names `C:\Apps\Unstuck`
   (`docs/tray-app.md`, `UnstuckTaskbar/Recovery/UnstuckRunner.cs` and the BIBLE today).
 #### F4.2 No C: install left — UNS-T42 — MS-75
-- **Delete the old install** — UNS-T39 — MS-75
+- **Delete the old install** — UNS-T39 — built. Evidence: folder deleted 2026-11-30, noted on the ticket.
   Acceptance: `C:\Apps\Unstuck` does not exist, and Ctrl+Alt+U still shows the recovery report.
+- **Membrane: Unstuck runs only from R:** — UNS-T57 — built. Evidence: the check run in its close note.
 
 ## 5. Non-functional requirements
 - No admin rights and no .NET needed to install; per-user only.
@@ -85,3 +92,4 @@ Platform concerns it uses (`docs/ECOSYSTEM.md`): settings — **MindAttic.Vault*
 |---|---|---|
 | 2026-11-30 | Specification written from BIBLE, RELEASE, the code and the ticket history; MS-75 confirmed as the finished product | MAT-T394 |
 | 2026-11-30 | MAT-T462 single-source pass: 2 renamed, 0 buckets, 0 requires added, 2 cross-repo tasks re-seated (UNS-T38 from MAT-T290, UNS-T39 from MAT-T261, related links kept) | MAT-T465 |
+| 2026-11-30 | Build-up comb (MAT-T484): built S3.1.3 run menu (UNS-T53), S3.1.4 startup housekeeping (UNS-T54) and E2's membrane (UNS-T55), which no story covered; debt UNS-T56; membrane UNS-T57 for E4 | UNS-T53 |

@@ -2,7 +2,7 @@
 
 Every tracked source file and the ticket in this repo's tree that accounts for it (MAT-T484; method:
 `mindattic-agent-standard/docs/build-up.md`). Regenerate with
-`powershell -File MindAttic.Agency/shared/buildup/code-ledger.ps1 -Repo Unstuck`. Rows marked `assigned`
+`tickets ledger Unstuck`. Rows marked `assigned`
 are written by agents and kept on regeneration; a folder row (ending in `/`) covers every file under it.
 
 **Accounted: 24 of 24 files (100%).** Unseated: 0. Unaccounted: 0.

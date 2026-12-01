@@ -60,7 +60,7 @@ _Nothing recorded yet._
 | UNS-T37 | 2026-11-24 | fix | wont-do | Hunt the whole repo for real bugs with no time limit and fix every confirmed one | portfolio reset: generic bughunt sweep |
 | UNS-T38 | 2026-11-26 | feature | closed | Repoint the remaining C:\Apps\Unstuck mentions to R:\MindAttic\Apps\Unstuck: docs/tray-app.md (paths table) and UnstuckTaskbar/Recovery/UnstuckRunner.cs (doc comment); the run menu itself already landed in 1322fbb (MAT-T303). Outcome: no file outside artifacts/ names C:\Apps\Unstuck | 27bdd92 |
 | UNS-T39 | 2026-11-26 | chore | closed | Delete the old C:\Apps\Unstuck install now that R:\MindAttic\Apps\Unstuck runs from both Debug and Release. Outcome: the folder is gone | C:\Apps\Unstuck deleted 2026-11-30 (machine step, no commit) |
-| UNS-T40 | 2026-11-27 | feature | open | Unstuck runs only from R:; no C: path or folder left | — |
+| UNS-T40 | 2026-11-27 | feature | closed | Unstuck runs only from R:; no C: path or folder left | children done |
 | UNS-T41 | 2026-11-27 | feature | closed | Every reference in code and docs points at the R: install | children done |
 | UNS-T42 | 2026-11-27 | feature | closed | No C: install of Unstuck is left on the machine | children done |
 | UNS-T43 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | c322d71 |
@@ -77,4 +77,5 @@ _Nothing recorded yet._
 | UNS-T54 | 2026-11-30 | feature | closed | Built: the installed tray app keeps its own Start Menu shortcut pointing at itself and removes the logon task versions before UNS-T9 registered, since MindAttic.Scheduler starts it at sign-in; a dev build touches neither | 09d402d |
 | UNS-T55 | 2026-11-30 | feature | closed | Built membrane: App.xaml.cs is the tray app's one composition root, single-instance, joining the hotkeys and settings (E2) to the recovery script runner (E1) and the startup housekeeping (E3), and applying Vault.Desktop edits live (build-up R13/R17) | c3727f3 (App.xaml.cs), b56bfc7 |
 | UNS-T56 | 2026-11-30 | chore | closed | Move Dev_builds_are_detected, which tests StartupRegistrar (E3), out of HotkeyGestureTests.cs (E2) into StartupRegistrarTests.cs, so each test file tests one feature (debt, build-up comb) | 0ac301c |
-| UNS-T57 | 2026-11-30 | feature | open | Unstuck runs only from R: as one cutover: with every code and doc path at R:\MindAttic\Apps\Unstuck (UNS-T41) and the C:\Apps\Unstuck folder gone (UNS-T42), the running tray app, its script and its report all come from R: | — |
+| UNS-T57 | 2026-11-30 | feature | closed | Unstuck runs only from R: as one cutover: with every code and doc path at R:\MindAttic\Apps\Unstuck (UNS-T41) and the C:\Apps\Unstuck folder gone (UNS-T42), the running tray app, its script and its report all come from R: | 25b130d; run recorded in note |
+| UNS-T58 | 2026-11-30 | chore | closed | Sync generated docs/USER_STORIES.md and docs/CODE_LEDGER.md after UNS-T40/UNS-T57 closed without regenerating them (build-up comb, repo 9) | — |

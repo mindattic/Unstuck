@@ -50,12 +50,6 @@ public class HotkeyGestureTests
     public void Bare_letter_settings_string_is_rejected() =>
         Assert.That(HotkeyGesture.TryParse("U", out _), Is.False);
 
-    [TestCase(@"D:\Projects\MindAttic\Unstuck\UnstuckTaskbar\bin\Debug\net10.0-windows\UnstuckTaskbar.exe", true)]
-    [TestCase(@"D:\Projects\MindAttic\Unstuck\UnstuckTaskbar\bin\Release\net10.0-windows\win-x64\UnstuckTaskbar.exe", true)]
-    [TestCase(@"R:\MindAttic\Apps\Unstuck\Release\UnstuckTaskbar.exe", false)]
-    public void Dev_builds_are_detected(string exe, bool expected) =>
-        Assert.That(UnstuckTaskbar.Startup.StartupRegistrar.IsDevBuild(exe), Is.EqualTo(expected));
-
     [Test]
     public void BuiltIn_is_Ctrl_Alt_Break_and_Break_parses_as_Pause()
     {

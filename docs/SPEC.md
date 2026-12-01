@@ -84,4 +84,4 @@ Platform concerns it uses (`docs/ECOSYSTEM.md`): settings — **MindAttic.Vault*
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from BIBLE, RELEASE, the code and the ticket history; MS-75 confirmed as the finished product | MAT-T394 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 2 renamed, 0 buckets, 0 requires added, 2 cross-repo tasks re-seated (UNS-T38 from MAT-T290, UNS-T39 from MAT-T261, related links kept) | MAT-T465 |
+| 2026-11-30 | MAT-T462 single-source pass: 2 renamed, 0 buckets, 0 requires added, 2 cross-repo tasks re-seated (UNS-T38 from MAT-T290, UNS-T39 from MAT-T261, related links kept) | MAT-T465 |

@@ -34,7 +34,7 @@ Get a Windows desktop working again when clicks stop doing anything, in about th
 - `unstuck.ps1` — the recovery itself; `unstuck.bat` — double-clickable wrapper.
 - `UnstuckTaskbar` — tray app (WPF + WinForms tray icon) with global hotkeys; `UnstuckTaskbar.Tests` — NUnit tests.
 - `setup/Unstuck.iss` — Inno Setup per-user installer (`Unstuck-Setup-v<N>.exe`).
-- `run.ps1` — shared run menu deploying to `R:\MindAttic\Apps\Unstuck`.
+- `run.ps1` — shared run menu deploying one flat Release build to `R:\Apps\Unstuck` (MAT-T550).
 ### 4.2 The nouns
 Stuck input, hung app, runaway process, shell, mouse hook, report.
 ### 4.3 The verbs

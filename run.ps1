@@ -7,9 +7,9 @@
     The installer, not the recovery: unstuck.ps1 is the recovery itself, and unstuck.bat runs it with no install.
     run.bat beside this file (Write-RunBat) opens the same menu on a double-click; install.bat runs 1) Redeploy.
     Everything else lives in MindAttic.Agency\shared\deploy-lib.ps1's Invoke-AppRun:
-      1) Redeploy     build UnstuckTaskbar and deploy Debug and Release to R:\MindAttic\Apps\Unstuck\{Debug,Release},
-                      each with the payload beside the exe: unstuck.ps1, unstuck.bat, logo.ico and commands\
-      2) Run Debug    the dev/test tray app, in this console
+      1) Redeploy     build UnstuckTaskbar Release and deploy it flat to <Release folder>\Unstuck (R:\Apps\Unstuck,
+                      MAT-T550), with the payload beside the exe: unstuck.ps1, unstuck.bat, logo.ico and commands\
+      2) Run Debug    the dev/test tray app from the repo's bin, in this console
       3) Run Release  the standalone tray app, started the way a double-click would start it
     Picks combine: 13 is Deploy & Run (redeploy, then run the installed Release copy).
 

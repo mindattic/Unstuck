@@ -12,7 +12,7 @@ and run it. It installs per user into `%LOCALAPPDATA%\Programs\Unstuck` (no admi
 tray app start when you sign in, and starts it. Run a newer installer over the old one to update.
 
 **From source** (developers): run `install.bat` in the repo root. It needs the .NET 10 SDK and the MindAttic
-packages, builds the tray app into `R:\MindAttic\Apps\Unstuck\Debug` and `R:\MindAttic\Apps\Unstuck\Release` with
+packages, builds the Release tray app flat into `R:\Apps\Unstuck` (the Release folder, MAT-T550) with
 the recovery script beside it, and starts the Release tray app again if it was running. `run.bat` in the repo root
 opens the full menu: *1) Redeploy*, *2) Run Debug*, *3) Run Release* (*13* is Deploy & Run).
 
@@ -74,7 +74,7 @@ does nothing. A run that takes longer than 90 seconds is stopped.
 
 | What | Where |
 |---|---|
-| App and installed script | `%LOCALAPPDATA%\Programs\Unstuck\` (installer) or `R:\MindAttic\Apps\Unstuck\{Debug,Release}\` (from source, `run.ps1`) |
+| App and installed script | `%LOCALAPPDATA%\Programs\Unstuck\` (installer) or `R:\Apps\Unstuck\` (from source, `run.ps1`) |
 | Settings | `%LOCALAPPDATA%\MindAttic\UnstuckTaskbar\settings.json` |
 | Reports | `%LOCALAPPDATA%\MindAttic\Unstuck\last-run.txt` and `history.log` |
 | Start at sign-in | The `Unstuck` value under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, or with MindAttic.Scheduler, Task Scheduler → `\MindAttic\Scheduler\UnstuckTaskbar` |

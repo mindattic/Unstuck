@@ -48,7 +48,7 @@ public sealed class UnstuckRunner
 
     /// <summary>
     /// UnstuckTaskbar.exe only ever runs from a deployed location (the installer's folder, or
-    /// <c>R:\MindAttic\Apps\Unstuck\{Debug,Release}\</c>), where the installer or run.ps1 places unstuck.ps1
+    /// <c>R:\Apps\Unstuck\</c>, the Release folder), where the installer or run.ps1 places unstuck.ps1
     /// alongside it — so no source-repo fallback is needed.
     /// </summary>
     public static string ScriptPath => Path.Combine(AppContext.BaseDirectory, "unstuck.ps1");

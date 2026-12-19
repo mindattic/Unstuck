@@ -1,6 +1,10 @@
 <!-- mindattic:readme-pointer v1 | Generated from MindAttic.Agency/shared/readme-pointer (MAT-T355). The documentation lives on the MindAttic wiki; this repo's former README is docs/overview.md, which the wiki uses as its front page. Edit docs/, not this file. -->
 # Unstuck
 
+<!-- mindattic:showcase -->
+**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/unstuck/)**
+<!-- /mindattic:showcase -->
+
 Recover a Windows desktop that stopped responding to clicks: release stuck keys and buttons, kill hung or runaway apps, restart a hung Explorer.
 
 ## [Read the documentation &rarr;](https://mindattic.com/wiki/docs/index.php?title=Unstuck)

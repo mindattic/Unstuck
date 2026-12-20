@@ -15,7 +15,27 @@ namespace Unstuck.Contract;
 /// <summary>The Unstuck host methods. Register an implementation in DI and map it with MapHostMethods&lt;IUnstuckMethods&gt;().</summary>
 public interface IUnstuckMethods
 {
-    /// <summary>Greets the name and counts the greeting.</summary>
-    [HostMethod(UnstuckMethodNames.AppGreet)]
-    Task<AppGreetResult> AppGreetAsync(AppGreetParams parameters, CancellationToken cancellationToken);
+    /// <summary>Run Unstuck Now (all false) or a Run With item: starts unstuck.ps1 in the background; ok false while a run is going or within the 2 s cooldown. event.recoveryFinished or event.recoveryFailed follows.</summary>
+    [HostMethod(UnstuckMethodNames.RecoveryRun)]
+    Task<Ok> RecoveryRunAsync(UnstuckRecoveryRunParams parameters, CancellationToken cancellationToken);
+
+    /// <summary>Set Alternate Hotkey...: checks a captured chord with HotkeyGesture (IsValid, not Ctrl+Alt+Break or Ctrl+Alt+U).</summary>
+    [HostMethod(UnstuckMethodNames.HotkeysValidate)]
+    Task<UnstuckHotkeysValidateResult> HotkeysValidateAsync(UnstuckHotkeysValidateParams parameters, CancellationToken cancellationToken);
+
+    /// <summary>Saves the alternate hotkey to settings.json; the settings watcher registers it. Notifies "Alternate hotkey set".</summary>
+    [HostMethod(UnstuckMethodNames.HotkeysSetAlternate)]
+    Task<Ok> HotkeysSetAlternateAsync(UnstuckHotkeysSetAlternateParams parameters, CancellationToken cancellationToken);
+
+    /// <summary>Clear Alternate Hotkey: removes it from settings.json; the two permanent hotkeys stay. Notifies "Alternate hotkey cleared".</summary>
+    [HostMethod(UnstuckMethodNames.HotkeysClearAlternate)]
+    Task<Ok> HotkeysClearAlternateAsync(UnstuckHotkeysClearAlternateParams parameters, CancellationToken cancellationToken);
+
+    /// <summary>Show Last Report / Show History: opens last-run.txt or history.log (Notepad when .txt/.log has no app); ok false when missing.</summary>
+    [HostMethod(UnstuckMethodNames.ReportsOpen)]
+    Task<Ok> ReportsOpenAsync(UnstuckReportsOpenParams parameters, CancellationToken cancellationToken);
+
+    /// <summary>Settings...: opens MindAttic Vault on the UnstuckTaskbar tab; ok false when Vault isn't installed.</summary>
+    [HostMethod(UnstuckMethodNames.SettingsOpen)]
+    Task<Ok> SettingsOpenAsync(UnstuckSettingsOpenParams parameters, CancellationToken cancellationToken);
 }

@@ -1,17 +1,15 @@
 using Unstuck.Contract;
-using MindAttic.Components.Electron.Host;
 
 namespace Unstuck.UiHost;
 
-/// <summary>The contract's methods (contract.ts in the Electron app); <c>app.greet</c> counts into <c>app.status</c>.</summary>
-public sealed class AppMethods(IElectronState state) : IUnstuckMethods
+/// <summary>The contract's methods (contract.ts in the Electron app); each is implemented over the tray app's .NET code
+/// by the UiHost feature.</summary>
+public sealed class AppMethods : IUnstuckMethods
 {
-    public Task<AppGreetResult> AppGreetAsync(AppGreetParams parameters, CancellationToken cancellationToken)
-    {
-        state.Update<AppStatusState>(UnstuckStatePaths.AppStatus, status =>
-            status is null
-                ? new AppStatusState(DateTimeOffset.UtcNow.ToString("O"), 1)
-                : status with { Greetings = status.Greetings + 1 });
-        return Task.FromResult(new AppGreetResult($"Hello, {parameters.Name}."));
-    }
+    public Task<Ok> RecoveryRunAsync(UnstuckRecoveryRunParams parameters, CancellationToken cancellationToken) => throw new NotImplementedException();
+    public Task<UnstuckHotkeysValidateResult> HotkeysValidateAsync(UnstuckHotkeysValidateParams parameters, CancellationToken cancellationToken) => throw new NotImplementedException();
+    public Task<Ok> HotkeysSetAlternateAsync(UnstuckHotkeysSetAlternateParams parameters, CancellationToken cancellationToken) => throw new NotImplementedException();
+    public Task<Ok> HotkeysClearAlternateAsync(UnstuckHotkeysClearAlternateParams parameters, CancellationToken cancellationToken) => throw new NotImplementedException();
+    public Task<Ok> ReportsOpenAsync(UnstuckReportsOpenParams parameters, CancellationToken cancellationToken) => throw new NotImplementedException();
+    public Task<Ok> SettingsOpenAsync(UnstuckSettingsOpenParams parameters, CancellationToken cancellationToken) => throw new NotImplementedException();
 }

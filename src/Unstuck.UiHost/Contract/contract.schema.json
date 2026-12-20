@@ -3,52 +3,541 @@
   "$id": "urn:mindattic:contract:Unstuck",
   "title": "Unstuck contract",
   "methods": {
-    "app.greet": {
-      "description": "Greets the name and counts the greeting.",
+    "unstuck.recovery.run": {
+      "description": "Run Unstuck Now (all false) or a Run With item: starts unstuck.ps1 in the background; ok false while a run is going or within the 2 s cooldown. event.recoveryFinished or event.recoveryFailed follows.",
       "params": {
         "type": "object",
         "properties": {
-          "name": {
-            "type": "string"
+          "check": {
+            "type": "boolean",
+            "description": "-Check: report only, change nothing."
+          },
+          "explorer": {
+            "type": "boolean",
+            "description": "-Explorer: force-restart Explorer."
+          },
+          "hooks": {
+            "type": "boolean",
+            "description": "-Hooks: also restart PowerToys."
+          },
+          "overlays": {
+            "type": "boolean",
+            "description": "-Overlays: also close overlay apps."
           }
         },
         "required": [
-          "name"
+          "check",
+          "explorer",
+          "hooks",
+          "overlays"
         ],
         "additionalProperties": false
       },
       "result": {
         "type": "object",
         "properties": {
-          "text": {
-            "type": "string"
+          "ok": {
+            "type": "boolean"
           }
         },
         "required": [
-          "text"
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unstuck.hotkeys.validate": {
+      "description": "Set Alternate Hotkey...: checks a captured chord with HotkeyGesture (IsValid, not Ctrl+Alt+Break or Ctrl+Alt+U).",
+      "params": {
+        "type": "object",
+        "properties": {
+          "modifiers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "control",
+                "alt",
+                "shift",
+                "windows"
+              ]
+            }
+          },
+          "key": {
+            "type": "string",
+            "description": "The WPF Key name of the pressed key, e.g. U, F12, Pause, MediaPlayPause."
+          }
+        },
+        "required": [
+          "modifiers",
+          "key"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "gesture": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "settings": {
+                    "type": "string",
+                    "description": "The settings-string form saved in settings.json, e.g. \"Control+Alt+U\"."
+                  },
+                  "display": {
+                    "type": "string",
+                    "description": "The display form, e.g. \"Ctrl+Alt+U\"."
+                  }
+                },
+                "required": [
+                  "settings",
+                  "display"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null when the key can't be read."
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why Set stays disabled: no modifier, or already a permanent hotkey."
+          }
+        },
+        "required": [
+          "gesture",
+          "error"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unstuck.hotkeys.setAlternate": {
+      "description": "Saves the alternate hotkey to settings.json; the settings watcher registers it. Notifies \"Alternate hotkey set\".",
+      "params": {
+        "type": "object",
+        "properties": {
+          "gesture": {
+            "type": "string",
+            "description": "Gesture.settings from unstuck.hotkeys.validate."
+          }
+        },
+        "required": [
+          "gesture"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unstuck.hotkeys.clearAlternate": {
+      "description": "Clear Alternate Hotkey: removes it from settings.json; the two permanent hotkeys stay. Notifies \"Alternate hotkey cleared\".",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unstuck.reports.open": {
+      "description": "Show Last Report / Show History: opens last-run.txt or history.log (Notepad when .txt/.log has no app); ok false when missing.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "which": {
+            "type": "string",
+            "enum": [
+              "last",
+              "history"
+            ]
+          }
+        },
+        "required": [
+          "which"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unstuck.settings.open": {
+      "description": "Settings...: opens MindAttic Vault on the UnstuckTaskbar tab; ok false when Vault isn't installed.",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
         ],
         "additionalProperties": false
       }
     }
   },
   "state": {
-    "app.status": {
+    "unstuck.recovery": {
       "type": "object",
       "properties": {
-        "startedAt": {
-          "type": "string",
-          "description": "ISO 8601 UTC time."
+        "running": {
+          "type": "boolean",
+          "description": "A run is in progress: the tooltip says so and the run items are disabled."
         },
-        "greetings": {
-          "type": "integer"
+        "lastResult": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "summary": {
+                  "type": "string",
+                  "description": "One short line from unstuck.ps1's report, at most 240 characters."
+                },
+                "exitCode": {
+                  "type": "integer",
+                  "description": "PowerShell's exit code; -1 when it couldn't start or was stopped."
+                },
+                "needsAttention": {
+                  "type": "boolean",
+                  "description": "A stuck gamepad button, a key still held, or the run failed."
+                },
+                "check": {
+                  "type": "boolean",
+                  "description": "The run was Check Only."
+                },
+                "reportExists": {
+                  "type": "boolean",
+                  "description": "last-run.txt exists, so a click on the notification opens it."
+                }
+              },
+              "required": [
+                "summary",
+                "exitCode",
+                "needsAttention",
+                "check",
+                "reportExists"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The last finished run since the app started."
         }
       },
       "required": [
-        "startedAt",
-        "greetings"
+        "running",
+        "lastResult"
+      ],
+      "additionalProperties": false
+    },
+    "unstuck.hotkeys": {
+      "type": "object",
+      "properties": {
+        "builtIn": {
+          "type": "object",
+          "properties": {
+            "gesture": {
+              "type": "object",
+              "properties": {
+                "settings": {
+                  "type": "string",
+                  "description": "The settings-string form saved in settings.json, e.g. \"Control+Alt+U\"."
+                },
+                "display": {
+                  "type": "string",
+                  "description": "The display form, e.g. \"Ctrl+Alt+U\"."
+                }
+              },
+              "required": [
+                "settings",
+                "display"
+              ],
+              "additionalProperties": false
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Registered; false while another app holds it (retried every 30 s)."
+            }
+          },
+          "required": [
+            "gesture",
+            "active"
+          ],
+          "additionalProperties": false,
+          "description": "Ctrl+Alt+Break, always on."
+        },
+        "builtInExtra": {
+          "type": "object",
+          "properties": {
+            "gesture": {
+              "type": "object",
+              "properties": {
+                "settings": {
+                  "type": "string",
+                  "description": "The settings-string form saved in settings.json, e.g. \"Control+Alt+U\"."
+                },
+                "display": {
+                  "type": "string",
+                  "description": "The display form, e.g. \"Ctrl+Alt+U\"."
+                }
+              },
+              "required": [
+                "settings",
+                "display"
+              ],
+              "additionalProperties": false
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Registered; false while another app holds it (retried every 30 s)."
+            }
+          },
+          "required": [
+            "gesture",
+            "active"
+          ],
+          "additionalProperties": false,
+          "description": "Ctrl+Alt+U, always on."
+        },
+        "alternate": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "gesture": {
+                  "type": "object",
+                  "properties": {
+                    "settings": {
+                      "type": "string",
+                      "description": "The settings-string form saved in settings.json, e.g. \"Control+Alt+U\"."
+                    },
+                    "display": {
+                      "type": "string",
+                      "description": "The display form, e.g. \"Ctrl+Alt+U\"."
+                    }
+                  },
+                  "required": [
+                    "settings",
+                    "display"
+                  ],
+                  "additionalProperties": false
+                },
+                "active": {
+                  "type": "boolean",
+                  "description": "Registered; false while another app holds it (retried every 30 s)."
+                }
+              },
+              "required": [
+                "gesture",
+                "active"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The user's one configurable hotkey; null when unset or the same as a permanent one."
+        }
+      },
+      "required": [
+        "builtIn",
+        "builtInExtra",
+        "alternate"
+      ],
+      "additionalProperties": false
+    },
+    "unstuck.reports": {
+      "type": "object",
+      "properties": {
+        "lastReportPath": {
+          "type": "string"
+        },
+        "lastReportExists": {
+          "type": "boolean"
+        },
+        "historyPath": {
+          "type": "string"
+        },
+        "historyExists": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "lastReportPath",
+        "lastReportExists",
+        "historyPath",
+        "historyExists"
       ],
       "additionalProperties": false
     }
   },
-  "events": {}
+  "events": {
+    "recoveryFinished": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string",
+          "description": "One short line from unstuck.ps1's report, at most 240 characters."
+        },
+        "exitCode": {
+          "type": "integer",
+          "description": "PowerShell's exit code; -1 when it couldn't start or was stopped."
+        },
+        "needsAttention": {
+          "type": "boolean",
+          "description": "A stuck gamepad button, a key still held, or the run failed."
+        },
+        "check": {
+          "type": "boolean",
+          "description": "The run was Check Only."
+        },
+        "reportExists": {
+          "type": "boolean",
+          "description": "last-run.txt exists, so a click on the notification opens it."
+        }
+      },
+      "required": [
+        "summary",
+        "exitCode",
+        "needsAttention",
+        "check",
+        "reportExists"
+      ],
+      "additionalProperties": false
+    },
+    "recoveryFailed": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "hotkeyUnavailable": {
+      "type": "object",
+      "properties": {
+        "gesture": {
+          "type": "object",
+          "properties": {
+            "settings": {
+              "type": "string",
+              "description": "The settings-string form saved in settings.json, e.g. \"Control+Alt+U\"."
+            },
+            "display": {
+              "type": "string",
+              "description": "The display form, e.g. \"Ctrl+Alt+U\"."
+            }
+          },
+          "required": [
+            "settings",
+            "display"
+          ],
+          "additionalProperties": false
+        },
+        "permanent": {
+          "type": "boolean",
+          "description": "A permanent hotkey (retried) rather than the alternate one (pick another in Settings)."
+        }
+      },
+      "required": [
+        "gesture",
+        "permanent"
+      ],
+      "additionalProperties": false
+    },
+    "startupFailed": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "description": "The Start Menu shortcut could not be written."
+        }
+      },
+      "required": [
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "notice": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "text",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "description": "Any other tray balloon the host raises (No report yet, Couldn't open the report, MindAttic Vault isn't installed, Alternate hotkey set/cleared)."
+    }
+  }
 }

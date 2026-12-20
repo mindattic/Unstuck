@@ -10,30 +10,163 @@ using System.Text.Json.Serialization;
 
 namespace Unstuck.Contract;
 
-public sealed record AppGreetParams(
-    [property: JsonPropertyName("name")] string Name);
+/// <param name="Check">-Check: report only, change nothing.</param>
+/// <param name="Explorer">-Explorer: force-restart Explorer.</param>
+/// <param name="Hooks">-Hooks: also restart PowerToys.</param>
+/// <param name="Overlays">-Overlays: also close overlay apps.</param>
+public sealed record UnstuckRecoveryRunParams(
+    [property: JsonPropertyName("check")] bool Check,
+    [property: JsonPropertyName("explorer")] bool Explorer,
+    [property: JsonPropertyName("hooks")] bool Hooks,
+    [property: JsonPropertyName("overlays")] bool Overlays);
 
-public sealed record AppGreetResult(
-    [property: JsonPropertyName("text")] string Text);
+public sealed record Ok(
+    [property: JsonPropertyName("ok")] bool OkValue);
 
-/// <param name="StartedAt">ISO 8601 UTC time.</param>
-public sealed record AppStatusState(
-    [property: JsonPropertyName("startedAt")] string StartedAt,
-    [property: JsonPropertyName("greetings")] long Greetings);
+[JsonConverter(typeof(JsonStringEnumConverter<UnstuckHotkeysValidateParamsModifiersItem>))]
+public enum UnstuckHotkeysValidateParamsModifiersItem
+{
+    [JsonStringEnumMemberName("control")] Control,
+    [JsonStringEnumMemberName("alt")] Alt,
+    [JsonStringEnumMemberName("shift")] Shift,
+    [JsonStringEnumMemberName("windows")] Windows,
+}
+
+/// <param name="Key">The WPF Key name of the pressed key, e.g. U, F12, Pause, MediaPlayPause.</param>
+public sealed record UnstuckHotkeysValidateParams(
+    [property: JsonPropertyName("modifiers")] IReadOnlyList<UnstuckHotkeysValidateParamsModifiersItem> Modifiers,
+    [property: JsonPropertyName("key")] string Key);
+
+/// <param name="Settings">The settings-string form saved in settings.json, e.g. "Control+Alt+U".</param>
+/// <param name="Display">The display form, e.g. "Ctrl+Alt+U".</param>
+public sealed record Gesture(
+    [property: JsonPropertyName("settings")] string Settings,
+    [property: JsonPropertyName("display")] string Display);
+
+/// <param name="Gesture">Null when the key can't be read.</param>
+/// <param name="Error">Why Set stays disabled: no modifier, or already a permanent hotkey.</param>
+public sealed record UnstuckHotkeysValidateResult(
+    [property: JsonPropertyName("gesture")] Gesture? Gesture,
+    [property: JsonPropertyName("error")] string? Error);
+
+/// <param name="Gesture">Gesture.settings from unstuck.hotkeys.validate.</param>
+public sealed record UnstuckHotkeysSetAlternateParams(
+    [property: JsonPropertyName("gesture")] string Gesture);
+
+public sealed record UnstuckHotkeysClearAlternateParams();
+
+[JsonConverter(typeof(JsonStringEnumConverter<UnstuckReportsOpenParamsWhich>))]
+public enum UnstuckReportsOpenParamsWhich
+{
+    [JsonStringEnumMemberName("last")] Last,
+    [JsonStringEnumMemberName("history")] History,
+}
+
+public sealed record UnstuckReportsOpenParams(
+    [property: JsonPropertyName("which")] UnstuckReportsOpenParamsWhich Which);
+
+public sealed record UnstuckSettingsOpenParams();
+
+/// <param name="Summary">One short line from unstuck.ps1's report, at most 240 characters.</param>
+/// <param name="ExitCode">PowerShell's exit code; -1 when it couldn't start or was stopped.</param>
+/// <param name="NeedsAttention">A stuck gamepad button, a key still held, or the run failed.</param>
+/// <param name="Check">The run was Check Only.</param>
+/// <param name="ReportExists">last-run.txt exists, so a click on the notification opens it.</param>
+public sealed record RecoveryResult(
+    [property: JsonPropertyName("summary")] string Summary,
+    [property: JsonPropertyName("exitCode")] long ExitCode,
+    [property: JsonPropertyName("needsAttention")] bool NeedsAttention,
+    [property: JsonPropertyName("check")] bool Check,
+    [property: JsonPropertyName("reportExists")] bool ReportExists);
+
+/// <param name="Running">A run is in progress: the tooltip says so and the run items are disabled.</param>
+/// <param name="LastResult">The last finished run since the app started.</param>
+public sealed record UnstuckRecoveryState(
+    [property: JsonPropertyName("running")] bool Running,
+    [property: JsonPropertyName("lastResult")] RecoveryResult? LastResult);
+
+/// <summary>Ctrl+Alt+Break, always on.</summary>
+/// <param name="Active">Registered; false while another app holds it (retried every 30 s).</param>
+public sealed record Hotkey(
+    [property: JsonPropertyName("gesture")] Gesture Gesture,
+    [property: JsonPropertyName("active")] bool Active);
+
+/// <summary>Ctrl+Alt+U, always on.</summary>
+/// <param name="Active">Registered; false while another app holds it (retried every 30 s).</param>
+public sealed record Hotkey2(
+    [property: JsonPropertyName("gesture")] Gesture Gesture,
+    [property: JsonPropertyName("active")] bool Active);
+
+/// <param name="Active">Registered; false while another app holds it (retried every 30 s).</param>
+public sealed record Hotkey3(
+    [property: JsonPropertyName("gesture")] Gesture Gesture,
+    [property: JsonPropertyName("active")] bool Active);
+
+/// <param name="BuiltIn">Ctrl+Alt+Break, always on.</param>
+/// <param name="BuiltInExtra">Ctrl+Alt+U, always on.</param>
+/// <param name="Alternate">The user's one configurable hotkey; null when unset or the same as a permanent one.</param>
+public sealed record UnstuckHotkeysState(
+    [property: JsonPropertyName("builtIn")] Hotkey BuiltIn,
+    [property: JsonPropertyName("builtInExtra")] Hotkey2 BuiltInExtra,
+    [property: JsonPropertyName("alternate")] Hotkey3? Alternate);
+
+public sealed record UnstuckReportsState(
+    [property: JsonPropertyName("lastReportPath")] string LastReportPath,
+    [property: JsonPropertyName("lastReportExists")] bool LastReportExists,
+    [property: JsonPropertyName("historyPath")] string HistoryPath,
+    [property: JsonPropertyName("historyExists")] bool HistoryExists);
+
+public sealed record RecoveryFailedEvent(
+    [property: JsonPropertyName("message")] string Message);
+
+/// <param name="Permanent">A permanent hotkey (retried) rather than the alternate one (pick another in Settings).</param>
+public sealed record HotkeyUnavailableEvent(
+    [property: JsonPropertyName("gesture")] Gesture Gesture,
+    [property: JsonPropertyName("permanent")] bool Permanent);
+
+/// <param name="Message">The Start Menu shortcut could not be written.</param>
+public sealed record StartupFailedEvent(
+    [property: JsonPropertyName("message")] string Message);
+
+[JsonConverter(typeof(JsonStringEnumConverter<NoticeEventKind>))]
+public enum NoticeEventKind
+{
+    [JsonStringEnumMemberName("info")] Info,
+    [JsonStringEnumMemberName("warning")] Warning,
+    [JsonStringEnumMemberName("error")] Error,
+}
+
+/// <summary>Any other tray balloon the host raises (No report yet, Couldn't open the report, MindAttic Vault isn't installed, Alternate hotkey set/cleared).</summary>
+public sealed record NoticeEvent(
+    [property: JsonPropertyName("title")] string Title,
+    [property: JsonPropertyName("text")] string Text,
+    [property: JsonPropertyName("kind")] NoticeEventKind Kind);
 
 /// <summary>The wire name of each method.</summary>
 public static class UnstuckMethodNames
 {
-    public const string AppGreet = "app.greet";
+    public const string RecoveryRun = "unstuck.recovery.run";
+    public const string HotkeysValidate = "unstuck.hotkeys.validate";
+    public const string HotkeysSetAlternate = "unstuck.hotkeys.setAlternate";
+    public const string HotkeysClearAlternate = "unstuck.hotkeys.clearAlternate";
+    public const string ReportsOpen = "unstuck.reports.open";
+    public const string SettingsOpen = "unstuck.settings.open";
 }
 
 /// <summary>Each state path.</summary>
 public static class UnstuckStatePaths
 {
-    public const string AppStatus = "app.status";
+    public const string Recovery = "unstuck.recovery";
+    public const string Hotkeys = "unstuck.hotkeys";
+    public const string Reports = "unstuck.reports";
 }
 
 /// <summary>Each event name, without the event. prefix (ElectronEvents.Publish takes it so).</summary>
 public static class UnstuckEventNames
 {
+    public const string RecoveryFinished = "recoveryFinished";
+    public const string RecoveryFailed = "recoveryFailed";
+    public const string HotkeyUnavailable = "hotkeyUnavailable";
+    public const string StartupFailed = "startupFailed";
+    public const string Notice = "notice";
 }

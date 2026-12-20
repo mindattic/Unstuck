@@ -1,18 +1,15 @@
-import { Button, EmptyState } from "@mindattic/electron-react";
+import { EmptyState } from "@mindattic/electron-react";
 import { host } from "../host";
 
 export function HomePage() {
-  const status = host.useHostState("app.status");
-  const greet = host.useHostCall("app.greet");
+  const hotkeys = host.useHostState("unstuck.hotkeys");
+  const chords = hotkeys
+    ? [hotkeys.builtIn, hotkeys.builtInExtra, hotkeys.alternate].flatMap((hotkey) => (hotkey ? [hotkey.gesture.display] : []))
+    : [];
   return (
     <EmptyState
-      title={greet.data?.text ?? "Unstuck"}
-      description={status ? `Greetings since ${status.startedAt}: ${status.greetings.toLocaleString()}` : "Connecting to the backend..."}
-      actions={
-        <Button disabled={greet.loading} onClick={() => void greet.call({ name: "Unstuck" })}>
-          Say hello
-        </Button>
-      }
+      title="Unstuck"
+      description={chords.length ? `${chords.join(" or ")} runs recovery` : "Connecting to the backend..."}
     />
   );
 }

@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Unstuck.UiHost</RootNamespace>
@@ -12,6 +12,10 @@
 
   <ItemGroup>
     <PackageReference Include="MindAttic.Components.Electron.Host" Version="5.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\UnstuckTaskbar\UnstuckTaskbar.csproj" />
   </ItemGroup>
 
   <!-- Contract\*.g.cs are generated from the Electron app's contract.ts (mindattic-contract) before each build. -->

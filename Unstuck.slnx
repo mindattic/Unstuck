@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Unstuck.UiHost/Unstuck.UiHost.csproj" />
+    <Project Path="UnstuckTaskbar/UnstuckTaskbar.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="UnstuckTaskbar.Tests/UnstuckTaskbar.Tests.csproj" />
+  </Folder>
+</Solution>

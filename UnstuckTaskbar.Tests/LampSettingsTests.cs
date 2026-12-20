@@ -6,6 +6,7 @@ using MindAttic.Vault.Paths;
 using MindAttic.Vault.Settings;
 using MindAttic.Vault.Settings.Manifest;
 using NUnit.Framework;
+using Unstuck.Core.Settings;
 using UnstuckTaskbar.Hotkeys;
 using UnstuckTaskbar.Settings;
 using UnstuckTaskbar.Tray;

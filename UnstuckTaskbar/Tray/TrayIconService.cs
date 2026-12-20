@@ -4,10 +4,10 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
 using MindAttic.Vault.Launch;
+using Unstuck.Core.Recovery;
+using Unstuck.Core.Settings;
+using Unstuck.Core.Startup;
 using UnstuckTaskbar.Hotkeys;
-using UnstuckTaskbar.Recovery;
-using UnstuckTaskbar.Settings;
-using UnstuckTaskbar.Startup;
 using Forms = System.Windows.Forms;
 
 namespace UnstuckTaskbar.Tray;

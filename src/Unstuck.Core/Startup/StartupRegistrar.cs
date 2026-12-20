@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 
-namespace UnstuckTaskbar.Startup;
+namespace Unstuck.Core.Startup;
 
 /// <summary>
 /// Startup housekeeping for the installed app. Starting at logon is no longer this app's job: MindAttic.Scheduler's

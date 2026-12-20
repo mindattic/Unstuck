@@ -15,6 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Unstuck.Core\Unstuck.Core.csproj" />
     <ProjectReference Include="..\..\UnstuckTaskbar\UnstuckTaskbar.csproj" />
   </ItemGroup>
 

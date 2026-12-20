@@ -1,8 +1,9 @@
 using System.Windows;
 using MindAttic.Vault.Credentials;
 using MindAttic.Vault.Settings.Manifest;
+using Unstuck.Core.Recovery;
+using Unstuck.Core.Settings;
 using UnstuckTaskbar.Hotkeys;
-using UnstuckTaskbar.Recovery;
 using UnstuckTaskbar.Settings;
 using UnstuckTaskbar.Tray;
 

@@ -2,7 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 
-namespace UnstuckTaskbar.Recovery;
+namespace Unstuck.Core.Recovery;
 
 /// <summary>The outcome of one recovery run.</summary>
 /// <param name="Summary">One short line for the balloon tip.</param>
@@ -43,6 +43,13 @@ public sealed class UnstuckRunner
     private bool running;
     private DateTime? lastFinishedUtc;
 
+    /// <param name="scriptPath">The <c>unstuck.ps1</c> to run; <see cref="DefaultScriptPath"/> when null. The UiHost runs
+    /// from <c>resources\backend\</c> while the script sits beside <c>Unstuck.Electron.exe</c>, so it passes its own.</param>
+    public UnstuckRunner(string? scriptPath = null)
+    {
+        ScriptPath = scriptPath ?? DefaultScriptPath;
+    }
+
     /// <summary>True while a run is in progress.</summary>
     public bool IsRunning => running;
 
@@ -51,7 +58,10 @@ public sealed class UnstuckRunner
     /// <c>R:\Apps\Unstuck\</c>, the Release folder), where the installer or run.ps1 places unstuck.ps1
     /// alongside it — so no source-repo fallback is needed.
     /// </summary>
-    public static string ScriptPath => Path.Combine(AppContext.BaseDirectory, "unstuck.ps1");
+    public static string DefaultScriptPath => Path.Combine(AppContext.BaseDirectory, "unstuck.ps1");
+
+    /// <summary>The <c>unstuck.ps1</c> this runner shells out to.</summary>
+    public string ScriptPath { get; }
 
     /// <summary>Where <c>unstuck.ps1</c> saves its reports (<c>last-run.txt</c>, <c>history.log</c>).</summary>
     public static string ReportDirectory =>
@@ -90,7 +100,7 @@ public sealed class UnstuckRunner
         if (options.HasFlag(RecoveryOptions.Overlays)) yield return "-Overlays";
     }
 
-    private static async Task<RecoveryResult> RunScriptAsync(RecoveryOptions options)
+    private async Task<RecoveryResult> RunScriptAsync(RecoveryOptions options)
     {
         var scriptPath = ScriptPath;
         if (!File.Exists(scriptPath))

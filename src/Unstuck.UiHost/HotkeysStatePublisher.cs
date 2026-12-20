@@ -1,7 +1,7 @@
 using MindAttic.Components.Electron.Host;
 using Unstuck.Contract;
 using UnstuckTaskbar.Hotkeys;
-using UnstuckTaskbar.Settings;
+using Unstuck.Core.Settings;
 
 namespace Unstuck.UiHost;
 

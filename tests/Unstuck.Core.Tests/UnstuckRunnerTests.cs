@@ -1,8 +1,8 @@
 using System.IO;
 using NUnit.Framework;
-using UnstuckTaskbar.Recovery;
+using Unstuck.Core.Recovery;
 
-namespace UnstuckTaskbar.Tests;
+namespace Unstuck.Core.Tests;
 
 public class UnstuckRunnerTests
 {

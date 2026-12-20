@@ -1,6 +1,6 @@
 using MindAttic.Vault.Settings.Manifest;
 
-namespace UnstuckTaskbar.Settings;
+namespace Unstuck.Core.Settings;
 
 /// <summary>
 /// Per-machine preferences, edited in MindAttic.Vault.Desktop (tray menu → Settings…) and kept in
@@ -12,7 +12,7 @@ namespace UnstuckTaskbar.Settings;
     Description = "Tray app that runs /unstuck from a global hotkey.")]
 public sealed class TaskbarSettings
 {
-    /// <summary>The assigned hotkey, in <see cref="Hotkeys.HotkeyGesture"/>'s settings-string form, or null if unset.</summary>
+    /// <summary>The assigned hotkey, in <c>HotkeyGesture</c>'s settings-string form, or null if unset.</summary>
     [Setting("Extra hotkey", Group = "Hotkey", Order = 1,
         Help = "Ctrl+Alt+Break always runs /unstuck. This adds a second shortcut, written as modifiers and a key: \"Control+Alt+U\", \"Control+Shift+F12\", or a media key alone such as \"MediaPlayPause\". Leave empty for none.")]
     public string? HotkeyGesture { get; set; }

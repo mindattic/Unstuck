@@ -1,7 +1,7 @@
 using System.IO;
 using MindAttic.Vault.Settings;
 
-namespace UnstuckTaskbar.Settings;
+namespace Unstuck.Core.Settings;
 
 /// <summary>
 /// Reads <see cref="TaskbarSettings"/> from its per-machine Vault file and reports when it changes

@@ -1,9 +1,9 @@
 using System.IO;
 using MindAttic.Vault.Settings;
 using NUnit.Framework;
-using UnstuckTaskbar.Settings;
+using Unstuck.Core.Settings;
 
-namespace UnstuckTaskbar.Tests;
+namespace Unstuck.Core.Tests;
 
 /// <summary>
 /// Exercises the settings round-trip against a temp directory (not the real

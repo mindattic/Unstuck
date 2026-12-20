@@ -1,7 +1,7 @@
 using NUnit.Framework;
-using UnstuckTaskbar.Startup;
+using Unstuck.Core.Startup;
 
-namespace UnstuckTaskbar.Tests;
+namespace Unstuck.Core.Tests;
 
 /// <summary>The installed app's startup housekeeping (UNS-T54); split from the hotkey tests by UNS-T56.</summary>
 public class StartupRegistrarTests

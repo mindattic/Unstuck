@@ -1,3 +1,4 @@
+using Unstuck.Core.Settings;
 using UnstuckTaskbar.Hotkeys;
 
 namespace UnstuckTaskbar.Settings;

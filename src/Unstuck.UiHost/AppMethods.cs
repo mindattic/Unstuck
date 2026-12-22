@@ -1,13 +1,30 @@
+using System.ComponentModel;
+using MindAttic.Components.Electron.Host;
 using Unstuck.Contract;
 using Unstuck.Core.Hotkeys;
+using Unstuck.Core.Recovery;
+using Unstuck.Core.Settings;
 
 namespace Unstuck.UiHost;
 
-/// <summary>The contract's methods (contract.ts in the Electron app); each is implemented over the tray app's .NET code
-/// by the UiHost feature.</summary>
-public sealed class AppMethods : IUnstuckMethods
+/// <summary>The contract's methods (contract.ts in the Electron app); what the WPF tray menu did, over
+/// Unstuck.Core. A balloon the WPF app showed is event.notice here.</summary>
+public sealed class AppMethods(
+    RecoveryService recovery,
+    ReportFiles reports,
+    IDesktop desktop,
+    SettingsService settings,
+    IElectronEvents events) : IUnstuckMethods
 {
-    public Task<Ok> RecoveryRunAsync(UnstuckRecoveryRunParams parameters, CancellationToken cancellationToken) => throw new NotImplementedException();
+    public Task<Ok> RecoveryRunAsync(UnstuckRecoveryRunParams parameters, CancellationToken cancellationToken)
+    {
+        var options = RecoveryOptions.None;
+        if (parameters.Check) options |= RecoveryOptions.Check;
+        if (parameters.Explorer) options |= RecoveryOptions.Explorer;
+        if (parameters.Hooks) options |= RecoveryOptions.Hooks;
+        if (parameters.Overlays) options |= RecoveryOptions.Overlays;
+        return Answer(recovery.TryStart(options));
+    }
 
     /// <summary>HotkeyCaptureWindow's checks: the chord must be valid and not one of the permanent hotkeys.</summary>
     public Task<UnstuckHotkeysValidateResult> HotkeysValidateAsync(UnstuckHotkeysValidateParams parameters, CancellationToken cancellationToken)
@@ -30,6 +47,33 @@ public sealed class AppMethods : IUnstuckMethods
 
     public Task<Ok> HotkeysSetAlternateAsync(UnstuckHotkeysSetAlternateParams parameters, CancellationToken cancellationToken) => throw new NotImplementedException();
     public Task<Ok> HotkeysClearAlternateAsync(UnstuckHotkeysClearAlternateParams parameters, CancellationToken cancellationToken) => throw new NotImplementedException();
-    public Task<Ok> ReportsOpenAsync(UnstuckReportsOpenParams parameters, CancellationToken cancellationToken) => throw new NotImplementedException();
-    public Task<Ok> SettingsOpenAsync(UnstuckSettingsOpenParams parameters, CancellationToken cancellationToken) => throw new NotImplementedException();
+
+    public Task<Ok> ReportsOpenAsync(UnstuckReportsOpenParams parameters, CancellationToken cancellationToken)
+    {
+        var path = parameters.Which == UnstuckReportsOpenParamsWhich.Last ? reports.LastReport : reports.History;
+        if (!File.Exists(path))
+        {
+            Notify("No report yet", $"Nothing has been saved to {path} yet.");
+            return Answer(false);
+        }
+        try { desktop.OpenReport(path); }
+        catch (Win32Exception ex)
+        {
+            Notify("Couldn't open the report", ex.Message, NoticeEventKind.Warning);
+            return Answer(false);
+        }
+        return Answer(true);
+    }
+
+    public Task<Ok> SettingsOpenAsync(UnstuckSettingsOpenParams parameters, CancellationToken cancellationToken)
+    {
+        if (desktop.OpenVaultSettings()) return Answer(true);
+        Notify("MindAttic Vault isn't installed", $"Install MindAttic Vault to edit these settings, or edit {settings.FilePath}.");
+        return Answer(false);
+    }
+
+    private void Notify(string title, string text, NoticeEventKind kind = NoticeEventKind.Info) =>
+        events.Publish(UnstuckEventNames.Notice, new NoticeEvent(title, text, kind));
+
+    private static Task<Ok> Answer(bool ok) => Task.FromResult(new Ok(ok));
 }

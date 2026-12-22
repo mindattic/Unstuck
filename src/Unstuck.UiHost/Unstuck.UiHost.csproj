@@ -16,7 +16,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Unstuck.Core\Unstuck.Core.csproj" />
-    <ProjectReference Include="..\..\UnstuckTaskbar\UnstuckTaskbar.csproj" />
   </ItemGroup>
 
   <!-- Contract\*.g.cs are generated from the Electron app's contract.ts (mindattic-contract) before each build. -->

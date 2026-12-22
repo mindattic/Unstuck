@@ -31,7 +31,7 @@ public enum RecoveryOptions
 /// Shells out to the deployed <c>unstuck.ps1</c> (the same script the <c>/unstuck</c> Claude Code command runs)
 /// and turns its "---- Report ----" text output into a short balloon-tip summary.
 /// </summary>
-public sealed class UnstuckRunner
+public sealed class UnstuckRunner : IRecoveryRunner
 {
     private static readonly TimeSpan Cooldown = TimeSpan.FromSeconds(2);
 

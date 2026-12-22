@@ -1,11 +1,26 @@
-using Unstuck.Contract;
-using Unstuck.UiHost;
 using MindAttic.Components.Electron.Host;
+using MindAttic.Vault.Credentials;
+using MindAttic.Vault.Settings.Manifest;
+using Unstuck.Core.Recovery;
+using Unstuck.Core.Settings;
+using Unstuck.UiHost;
 
+// The deploy step's switch: seeds settings.json, writes the manifest MindAttic Vault shows, and exits without serving.
+if (SettingsManifestCommand.TryRun<TaskbarSettings>(args)) return;
+
+KeyImporter.ImportAppScopedFor(SettingsService.AppId);
+
+// No IdleExitAfter: the host stays as long as the tray does (docs/ELECTRON-PORT.md). It logs to MindAttic.Log as "Unstuck".
 var builder = WebApplication.CreateBuilder(args);
-builder.AddElectronHost(host => host.SingleInstance = true);
-builder.AddContract<IUnstuckMethods, AppMethods>();
-builder.Services.AddHostedService<HotkeysStatePublisher>();
+builder.AddElectronHost(host =>
+{
+    host.AppName = "Unstuck";
+    host.SingleInstance = true;
+});
+builder.AddUnstuck(
+    new UnstuckRunner(ScriptLocator.Find(AppContext.BaseDirectory)),
+    new ReportFiles(UnstuckRunner.LastReportPath, UnstuckRunner.HistoryPath),
+    new WindowsDesktop());
 
 var app = builder.Build();
 app.MapElectronHost();

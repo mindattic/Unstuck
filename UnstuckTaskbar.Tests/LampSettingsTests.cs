@@ -1,14 +1,12 @@
 using System.IO;
 using System.Reflection;
-using System.Windows.Input;
 using MindAttic.Vault.Launch;
 using MindAttic.Vault.Paths;
 using MindAttic.Vault.Settings;
 using MindAttic.Vault.Settings.Manifest;
 using NUnit.Framework;
+using Unstuck.Core.Hotkeys;
 using Unstuck.Core.Settings;
-using UnstuckTaskbar.Hotkeys;
-using UnstuckTaskbar.Settings;
 using UnstuckTaskbar.Tray;
 
 namespace UnstuckTaskbar.Tests;
@@ -135,7 +133,7 @@ public class LampSettingsTests
         new JsonSettingsStore<TaskbarSettings>(AppFolder).Save(new TaskbarSettings { HotkeyGesture = "Control+Shift+F12" });
         var seen = await changed.Task.WaitAsync(TimeSpan.FromSeconds(5));
         Assert.That(seen.HotkeyGesture, Is.EqualTo("Control+Shift+F12"));
-        Assert.That(HotkeyGesture.TryParse(seen.HotkeyGesture, out var g) && g.Key == Key.F12, Is.True);
+        Assert.That(HotkeyGesture.TryParse(seen.HotkeyGesture, out var g) && g.VirtualKey == 0x7B /* F12 */, Is.True);
     }
 
     [Test]

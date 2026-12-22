@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Input;
+using Unstuck.Core.Hotkeys;
 
 namespace UnstuckTaskbar.Hotkeys;
 
@@ -27,11 +28,11 @@ public partial class HotkeyCaptureWindow : Window
         if (key is Key.LeftCtrl or Key.RightCtrl or Key.LeftAlt or Key.RightAlt or Key.LeftShift or Key.RightShift
             or Key.LWin or Key.RWin) return;
 
-        var gesture = new HotkeyGesture(Keyboard.Modifiers, key);
+        var gesture = new HotkeyGesture((HotkeyModifiers)Keyboard.Modifiers, (uint)KeyInterop.VirtualKeyFromKey(key));
         CapturedText.Text = gesture.ToDisplayString();
 
         if (!gesture.IsValid) { ShowError("Needs at least one modifier (Ctrl/Alt/Shift/Win), unless it's a media or volume key."); return; }
-        if (gesture == HotkeyGesture.BuiltIn || gesture == HotkeyGesture.BuiltInExtra)
+        if (gesture.IsPermanent)
         { ShowError($"{gesture.ToDisplayString()} is already a permanent hotkey - pick another."); return; }
 
         candidate = gesture;

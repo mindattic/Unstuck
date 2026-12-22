@@ -2,7 +2,6 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
-    <!-- Needed to resolve System.Windows.Input.Key/ModifierKeys used directly in HotkeyGestureTests. -->
     <UseWPF>true</UseWPF>
     <RootNamespace>UnstuckTaskbar.Tests</RootNamespace>
     <AssemblyName>UnstuckTaskbar.Tests</AssemblyName>

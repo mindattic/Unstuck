@@ -32,6 +32,7 @@ Get a Windows desktop working again when clicks stop doing anything, in about th
 ```
 ### 4.1 Projects and files
 - `unstuck.ps1` — the recovery itself; `unstuck.bat` — double-clickable wrapper.
+- `src/Unstuck.Core` — the WPF-free logic (recovery runner, settings, hotkeys, startup) both UIs share; `tests/Unstuck.Core.Tests` — NUnit tests.
 - `UnstuckTaskbar` — tray app (WPF + WinForms tray icon) with global hotkeys; `UnstuckTaskbar.Tests` — NUnit tests.
 - `setup/Unstuck.iss` — Inno Setup per-user installer (`Unstuck-Setup-v<N>.exe`).
 - `run.ps1` — shared run menu deploying one flat Release build to `R:\Apps\Unstuck` (MAT-T550).

@@ -1,6 +1,6 @@
-using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Threading;
+using Unstuck.Core.Hotkeys;
 
 namespace UnstuckTaskbar.Hotkeys;
 
@@ -21,7 +21,6 @@ public sealed class HotkeyManager : IDisposable
     // HWND_MESSAGE: a message-only window needs no WndClass/visible surface at all.
     private static readonly nint HwndMessage = -3;
     private const int UserId = 1, UserCancelId = 2, BuiltInId = 3, BuiltInCancelId = 4, BuiltInExtraId = 5, BuiltInExtraCancelId = 6;
-    private const uint VkCancel = 0x03;
     public static readonly TimeSpan RetryInterval = TimeSpan.FromSeconds(30);
 
     private readonly HwndSource source;
@@ -125,8 +124,8 @@ public sealed class HotkeyManager : IDisposable
         var (modifiers, vk) = gesture.ToWin32();
         var ok = Win32Interop.RegisterHotKey(source.Handle, id, modifiers | Win32Interop.MOD_NOREPEAT, vk);
         if (ok) registered.Add(id);
-        if (gesture.Key == Key.Pause && gesture.Modifiers.HasFlag(ModifierKeys.Control)
-            && Win32Interop.RegisterHotKey(source.Handle, cancelId, modifiers | Win32Interop.MOD_NOREPEAT, VkCancel))
+        if (gesture.VirtualKey == VirtualKeys.Pause && gesture.Modifiers.HasFlag(HotkeyModifiers.Control)
+            && Win32Interop.RegisterHotKey(source.Handle, cancelId, modifiers | Win32Interop.MOD_NOREPEAT, VirtualKeys.Cancel))
         {
             registered.Add(cancelId);
             ok = true;

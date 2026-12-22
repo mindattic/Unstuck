@@ -1,7 +1,6 @@
-using Unstuck.Core.Settings;
-using UnstuckTaskbar.Hotkeys;
+using Unstuck.Core.Hotkeys;
 
-namespace UnstuckTaskbar.Settings;
+namespace Unstuck.Core.Settings;
 
 /// <summary>
 /// Puts <see cref="TaskbarSettings"/> into effect: registers the hotkey and refreshes the tooltip. The hotkey is

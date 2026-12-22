@@ -1,6 +1,5 @@
-using System.Windows.Input;
 using Unstuck.Contract;
-using UnstuckTaskbar.Hotkeys;
+using Unstuck.Core.Hotkeys;
 
 namespace Unstuck.UiHost;
 
@@ -13,20 +12,18 @@ public sealed class AppMethods : IUnstuckMethods
     /// <summary>HotkeyCaptureWindow's checks: the chord must be valid and not one of the permanent hotkeys.</summary>
     public Task<UnstuckHotkeysValidateResult> HotkeysValidateAsync(UnstuckHotkeysValidateParams parameters, CancellationToken cancellationToken)
     {
-        if (!Enum.TryParse<Key>(parameters.Key, ignoreCase: true, out var key) || !Enum.IsDefined(key) || key == Key.None)
-            return Task.FromResult(new UnstuckHotkeysValidateResult(null, null));
-
-        var modifiers = parameters.Modifiers.Aggregate(ModifierKeys.None, (all, modifier) => all | modifier switch
+        var modifiers = parameters.Modifiers.Aggregate(HotkeyModifiers.None, (all, modifier) => all | modifier switch
         {
-            UnstuckHotkeysValidateParamsModifiersItem.Control => ModifierKeys.Control,
-            UnstuckHotkeysValidateParamsModifiersItem.Alt => ModifierKeys.Alt,
-            UnstuckHotkeysValidateParamsModifiersItem.Shift => ModifierKeys.Shift,
-            _ => ModifierKeys.Windows,
+            UnstuckHotkeysValidateParamsModifiersItem.Control => HotkeyModifiers.Control,
+            UnstuckHotkeysValidateParamsModifiersItem.Alt => HotkeyModifiers.Alt,
+            UnstuckHotkeysValidateParamsModifiersItem.Shift => HotkeyModifiers.Shift,
+            _ => HotkeyModifiers.Windows,
         });
-        var gesture = new HotkeyGesture(modifiers, key);
+        if (HotkeyGesture.FromKeyName(modifiers, parameters.Key) is not { } gesture)
+            return Task.FromResult(new UnstuckHotkeysValidateResult(null, null));
         string? error = null;
         if (!gesture.IsValid) error = "Needs at least one modifier (Ctrl/Alt/Shift/Win), unless it's a media or volume key.";
-        else if (gesture == HotkeyGesture.BuiltIn || gesture == HotkeyGesture.BuiltInExtra)
+        else if (gesture.IsPermanent)
             error = $"{gesture.ToDisplayString()} is already a permanent hotkey - pick another.";
         return Task.FromResult(new UnstuckHotkeysValidateResult(HotkeysStatePublisher.ToContract(gesture), error));
     }

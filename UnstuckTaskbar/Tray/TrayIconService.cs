@@ -4,6 +4,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
 using MindAttic.Vault.Launch;
+using Unstuck.Core.Hotkeys;
 using Unstuck.Core.Recovery;
 using Unstuck.Core.Settings;
 using Unstuck.Core.Startup;

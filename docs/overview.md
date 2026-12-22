@@ -97,8 +97,8 @@ Every run's report is also saved to `%LOCALAPPDATA%\MindAttic\Unstuck\last-run.t
 | **`unstuck.bat`** | A double-clickable wrapper for `unstuck.ps1`. | Whenever the desktop is stuck. |
 | **`unstuck.ps1`** | **The recovery itself.** Everything above happens here. | Run it through `unstuck.bat`, the tray app or `/unstuck`. |
 | **`Unstuck-Setup-v<N>.exe`** | **The installer** for everyone, from [Releases](https://github.com/mindattic/Unstuck/releases/latest). Built from `setup/Unstuck.iss`. | Once, and again to update. |
-| **`install.bat`** | Builds and installs from source (`run.ps1 -Redeploy`). Developers only: needs the .NET 10 SDK. | After changing the code. |
-| **`run.ps1`** / **`run.bat`** | **The source installer**, the MindAttic run menu: *1) Redeploy* builds the Release tray app flat into `R:\Apps\Unstuck` (the Release folder, MAT-T550) with `unstuck.ps1`, `unstuck.bat`, `logo.ico` and `commands\` beside it; *2) Run Debug* starts the repo's Debug build and *3) Run Release* the deployed copy (*13* is Deploy & Run). It doesn't fix anything itself. | Through `install.bat`, `run.bat`, or the `/deploy` command. Every MindAttic repo uses the name `run.ps1` for its deploy script. |
+| **`install.bat`** | Builds and installs from source (`run.ps1 -Redeploy`). Developers only: needs the .NET 10 SDK and Node.js. | After changing the code. |
+| **`run.ps1`** / **`run.bat`** | **The source installer**, the MindAttic run menu: *[1] Run* starts the deployed tray app; *[2] Redeploy* builds the Release tray apps flat into `R:\Apps\Unstuck` (the Release folder, MAT-T550) with `unstuck.ps1`, `unstuck.bat`, `logo.ico` and `commands\` beside them (*21* is Redeploy, then Run). It doesn't fix anything itself. | Through `install.bat`, `run.bat`, or the `/deploy` command. Every MindAttic repo uses the name `run.ps1` for its deploy script. |
 
 In short: **`unstuck` fixes, `install`/`run` installs.**
 
@@ -106,6 +106,8 @@ After installing, the install folder (`%LOCALAPPDATA%\Programs\Unstuck\` from th
 
 - `unstuck.ps1`: the installed copy of the recovery.
 - `UnstuckTaskbar.exe`: the tray app.
+- `Unstuck.Electron.exe` (its backend is `resources\backend\Unstuck.UiHost.exe`), from a source install only: the
+  tray app's Electron version, which replaces `UnstuckTaskbar.exe` once it is signed off.
 - `unstuck.bat`, which the **Unstuck** Start menu and desktop shortcuts run.
 - `commands\unstuck.md`, from a source install only: the `/unstuck` command.
 
@@ -126,7 +128,7 @@ breaks a full-screen app's hold on input. [Troubleshooting](troubleshooting.md) 
 ## Requirements
 
 - Windows 10 or 11 with Windows PowerShell 5.1, which every Windows install already has.
-- To build from source only: the [.NET 10 SDK](https://dotnet.microsoft.com/download) to build it, and the MindAttic
+- To build from source only: the [.NET 10 SDK](https://dotnet.microsoft.com/download) and Node.js to build it, and the MindAttic
   NuGet packages (`MindAttic.Vault`, `MindAttic.Components.Wpf`), which resolve from `C:\LocalNuGet` (see
   `NuGet.config`).
 
@@ -138,9 +140,10 @@ Admin rights aren't needed. Run elevated, it still only touches your own session
 unstuck.ps1            the recovery script
 unstuck.bat            double-click launcher for it
 setup/                 Windows installer (Unstuck.iss), build.ps1 and release.ps1
-run.ps1 / run.bat      the run menu: build and deploy to R:\Apps\Unstuck, run Debug or Release
+run.ps1 / run.bat      the run menu: build and deploy to R:\Apps\Unstuck, run the deployed copy
 install.bat            build-from-source install (run.ps1 -Redeploy)
 commands/unstuck.md    the /unstuck Claude Code command
+src/Unstuck.Electron/  the tray app's Electron version; src/Unstuck.UiHost is its backend
 UnstuckTaskbar/        tray app (WPF, .NET 10): hotkey, menu, balloon summaries
 UnstuckTaskbar.Tests/  NUnit tests for the tray app
 docs/                  articles published to the GitHub Pages site

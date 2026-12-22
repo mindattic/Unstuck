@@ -11,10 +11,11 @@ and run it. It installs per user into `%LOCALAPPDATA%\Programs\Unstuck` (no admi
 *Unstuck*, *Unstuck (check only)* and *Unstuck Tray* to the Start menu and an *Unstuck* desktop shortcut, makes the
 tray app start when you sign in, and starts it. Run a newer installer over the old one to update.
 
-**From source** (developers): run `install.bat` in the repo root. It needs the .NET 10 SDK and the MindAttic
-packages, builds the Release tray app flat into `R:\Apps\Unstuck` (the Release folder, MAT-T550) with
-the recovery script beside it, and starts the Release tray app again if it was running. `run.bat` in the repo root
-opens the full menu: *1) Redeploy*, *2) Run Debug*, *3) Run Release* (*13* is Deploy & Run).
+**From source** (developers): run `install.bat` in the repo root. It needs the .NET 10 SDK, Node.js and the
+MindAttic packages, and builds both tray apps, `Unstuck.Electron.exe` and `UnstuckTaskbar.exe`, flat into
+`R:\Apps\Unstuck` (the Release folder, MAT-T550) with the recovery script beside them. The hotkeys are off while it
+builds: it stops the tray app first and starts the same one again afterwards, if one was running. `run.bat` in the repo
+root opens the full menu: *[1] Run*, *[2] Redeploy* (*21* is Redeploy, then Run).
 
 Only one copy of the tray app runs at a time. With MindAttic.Scheduler installed, its `UnstuckTaskbar` job starts
 the app at sign-in, and the installer doesn't add its own sign-in entry. Older versions registered their own
@@ -22,7 +23,8 @@ the app at sign-in, and the installer doesn't add its own sign-in entry. Older v
 
 **Two builds, one at a time.** While the tray app moves to Electron ([ELECTRON-PORT.md](ELECTRON-PORT.md)), don't run
 `UnstuckTaskbar.exe` and `Unstuck.Electron.exe` (or its `Unstuck.UiHost.exe`) together: both take the same hotkeys, so the
-second one to start reports them unavailable and waits until the first one exits.
+second one to start reports them unavailable and waits until the first one exits. `UnstuckTaskbar.exe` stays the one
+in daily use until the Electron app is signed off: *Run*, the shortcuts and the sign-in job all start it.
 
 ## The hotkeys: Ctrl+Alt+Break and Ctrl+Alt+U
 

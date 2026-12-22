@@ -1,0 +1,6 @@
+{
+  "kind": "electron",
+  "app": "src/Unstuck.Electron",
+  "uiHost": "src/Unstuck.UiHost/Unstuck.UiHost.csproj",
+  "beside": ["UnstuckTaskbar/UnstuckTaskbar.csproj"]
+}

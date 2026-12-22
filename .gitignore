@@ -10,4 +10,5 @@ TestResults/
 .claude/quicksave.md*
 .claude/settings.local.json
 .prose/
-.agent/
+.agent/*
+!.agent/publish.json

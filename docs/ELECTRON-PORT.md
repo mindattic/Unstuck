@@ -87,7 +87,9 @@ Tray (`Tray/TrayIconService.cs`), rebuilt on every open (`:115-153`):
 - Balloons (`:73-77`): the run's summary, Warning when it needs attention, a click opens the full report (`:45`,
   `:91-95`); `Unstuck failed` (`:100`); `Hotkey unavailable` (`:48-52`); `Start Menu shortcut failed` (`:111`);
   `No report yet` (`:159`); `Couldn't open the report` (`:167`); `MindAttic Vault isn't installed` (`:175`);
-  `Alternate hotkey set` / `Alternate hotkey cleared` (`:186`, `:194`).
+  `Alternate hotkey set` / `Alternate hotkey cleared` (`:186`, `:194`). In Electron they are native notifications with the
+  same titles and texts (`src/renderer/notices.ts`), without the balloon's info, warning or error icon; a click on one
+  that opens no report does nothing.
 
 Global shortcuts (`Hotkeys/HotkeyManager.cs`, `RegisterHotKey` on a message-only window, `MOD_NOREPEAT`):
 

@@ -68,7 +68,7 @@ Tray (`Tray/TrayIconService.cs`), rebuilt on every open (`:115-153`):
 | Item | Line | Action | Enabled |
 |---|---|---|---|
 | `Hotkey: <chords>` (grey label) | `:118` | none | always |
-| **Run Unstuck Now** (bold, the double-click action) | `:125-127` | plain recovery | not while running |
+| **Run Unstuck Now** (bold in WPF, plain in Electron, whose menus have no bold; the double-click action) | `:125-127` | plain recovery | not while running |
 | Run With > Check Only (change nothing) | `:130` | `-Check` | not while running |
 | Run With > Restart Explorer | `:132` | `-Explorer` | |
 | Run With > Restart PowerToys (mouse hooks) | `:133` | `-Hooks` | |

@@ -4,6 +4,11 @@ export default {
   main: { bundle: [/^@mindattic\//] },
   builder: {
     appId: "com.mindattic.unstuck.electron",
-    config: { productName: "Unstuck", executableName: "Unstuck.Electron" },
+    icon: "../../assets/logo.ico",
+    config: {
+      productName: "Unstuck",
+      executableName: "Unstuck.Electron",
+      extraResources: [{ from: "../../assets/logo.ico", to: "logo.ico" }],
+    },
   },
 };

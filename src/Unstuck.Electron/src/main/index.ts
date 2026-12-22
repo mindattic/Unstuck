@@ -1,5 +1,9 @@
+import { join } from "node:path";
 import { createApp } from "@mindattic/electron-main";
 import { app } from "electron";
+
+/** The logo, copied beside the asar by mindattic-electron.config.js. */
+const icon = app.isPackaged ? join(process.resourcesPath, "logo.ico") : join(app.getAppPath(), "../../assets/logo.ico");
 
 void createApp({
   name: "unstuck",
@@ -19,6 +23,10 @@ void createApp({
     center: true,
     alwaysOnTop: true,
     skipTaskbar: true,
+  },
+  // Until the page sends the real menu (src/renderer/tray.ts), the icon can only be told to exit.
+  menus: {
+    tray: { icon, toolTip: "Unstuck", doubleClick: "run-unstuck-now", menu: [{ label: "Exit", role: "quit" }] },
   },
   backend: {
     appName: "Unstuck",

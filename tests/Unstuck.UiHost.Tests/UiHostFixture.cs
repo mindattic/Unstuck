@@ -22,6 +22,7 @@ internal sealed class UiHostFixture : IAsyncDisposable
     public FakeRegistrar Registrar { get; } = new();
     public FakeDesktop Desktop { get; } = new();
     public ReportFiles Reports { get; }
+    public StartupOptions Startup { get; set; } = new(null, _ => { });
 
     private UiHostFixture()
     {
@@ -40,7 +41,7 @@ internal sealed class UiHostFixture : IAsyncDisposable
         arrange?.Invoke(fixture);
         fixture.host = await ElectronTestHost.StartAsync(
             configure: o => { o.AppName = "Unstuck"; o.HostName = "Unstuck.UiHost"; },
-            build: b => b.AddUnstuck(fixture.Runner, fixture.Reports, fixture.Desktop, () => fixture.Registrar, new HotkeyPolicy(registerHotkeys)));
+            build: b => b.AddUnstuck(fixture.Runner, fixture.Reports, fixture.Desktop, () => fixture.Registrar, new HotkeyPolicy(registerHotkeys), fixture.Startup));
         (fixture.socket, _) = await fixture.host.HelloAsync(role: "electron");
         return fixture;
     }

@@ -20,6 +20,10 @@ Only one copy of the tray app runs at a time. With MindAttic.Scheduler installed
 the app at sign-in, and the installer doesn't add its own sign-in entry. Older versions registered their own
 `\MindAttic\UnstuckTaskbar\Logon` task; the app now deletes it when it starts, so the two don't compete.
 
+**Two builds, one at a time.** While the tray app moves to Electron ([ELECTRON-PORT.md](ELECTRON-PORT.md)), don't run
+`UnstuckTaskbar.exe` and `Unstuck.Electron.exe` (or its `Unstuck.UiHost.exe`) together: both take the same hotkeys, so the
+second one to start reports them unavailable and waits until the first one exits.
+
 ## The hotkeys: Ctrl+Alt+Break and Ctrl+Alt+U
 
 **Ctrl+Alt+Break** and **Ctrl+Alt+U** both run the recovery from anywhere, in any app, even when the mouse is dead.

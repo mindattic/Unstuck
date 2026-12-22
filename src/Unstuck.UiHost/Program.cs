@@ -1,6 +1,7 @@
 using MindAttic.Components.Electron.Host;
 using MindAttic.Vault.Credentials;
 using MindAttic.Vault.Settings.Manifest;
+using Unstuck.Core.Hotkeys;
 using Unstuck.Core.Recovery;
 using Unstuck.Core.Settings;
 using Unstuck.UiHost;
@@ -20,7 +21,9 @@ builder.AddElectronHost(host =>
 builder.AddUnstuck(
     new UnstuckRunner(ScriptLocator.Find(AppContext.BaseDirectory)),
     new ReportFiles(UnstuckRunner.LastReportPath, UnstuckRunner.HistoryPath),
-    new WindowsDesktop());
+    new WindowsDesktop(),
+    () => new Win32HotkeyRegistrar(),
+    new HotkeyPolicy(Register: Environment.GetEnvironmentVariable("MINDATTIC_TOUR") != "1"));
 
 var app = builder.Build();
 app.MapElectronHost();

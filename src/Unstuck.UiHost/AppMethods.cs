@@ -42,11 +42,25 @@ public sealed class AppMethods(
         if (!gesture.IsValid) error = "Needs at least one modifier (Ctrl/Alt/Shift/Win), unless it's a media or volume key.";
         else if (gesture.IsPermanent)
             error = $"{gesture.ToDisplayString()} is already a permanent hotkey - pick another.";
-        return Task.FromResult(new UnstuckHotkeysValidateResult(HotkeysStatePublisher.ToContract(gesture), error));
+        return Task.FromResult(new UnstuckHotkeysValidateResult(HotkeysService.ToContract(gesture), error));
     }
 
-    public Task<Ok> HotkeysSetAlternateAsync(UnstuckHotkeysSetAlternateParams parameters, CancellationToken cancellationToken) => throw new NotImplementedException();
-    public Task<Ok> HotkeysClearAlternateAsync(UnstuckHotkeysClearAlternateParams parameters, CancellationToken cancellationToken) => throw new NotImplementedException();
+    /// <summary>Saves the chord; <see cref="HotkeysService"/> registers it when the file changes, as it does for a save
+    /// made in Vault.</summary>
+    public Task<Ok> HotkeysSetAlternateAsync(UnstuckHotkeysSetAlternateParams parameters, CancellationToken cancellationToken)
+    {
+        if (!HotkeyGesture.TryParse(parameters.Gesture, out var gesture) || gesture.IsPermanent) return Answer(false);
+        settings.Update(s => s.HotkeyGesture = gesture.ToSettingsString());
+        Notify("Alternate hotkey set", $"{gesture.ToDisplayString()} now runs recovery too.");
+        return Answer(true);
+    }
+
+    public Task<Ok> HotkeysClearAlternateAsync(UnstuckHotkeysClearAlternateParams parameters, CancellationToken cancellationToken)
+    {
+        settings.Update(s => s.HotkeyGesture = null);
+        Notify("Alternate hotkey cleared", "Ctrl+Alt+Break and Ctrl+Alt+U still run recovery.");
+        return Answer(true);
+    }
 
     public Task<Ok> ReportsOpenAsync(UnstuckReportsOpenParams parameters, CancellationToken cancellationToken)
     {

@@ -45,13 +45,14 @@ public sealed class TrayIconService : IDisposable
         // Clicking a run's balloon opens its full report.
         icon.BalloonTipClicked += (_, _) => { if (icon.Tag is true) OpenFile(UnstuckRunner.LastReportPath); };
         UpdateTooltip();
-
-        hotkeyManager.RegistrationFailed += gesture => ShowBalloon("Hotkey unavailable",
-            gesture == HotkeyGesture.BuiltIn || gesture == HotkeyGesture.BuiltInExtra
-                ? $"{gesture.ToDisplayString()} is held by another app right now. Unstuck keeps trying and takes it as soon as it's free."
-                : $"{gesture.ToDisplayString()} is already used by another app. Pick another one in Settings.",
-            Forms.ToolTipIcon.Warning);
     }
+
+    /// <summary>Another app holds a hotkey: a permanent one keeps being retried, the user's own needs another pick.</summary>
+    public void ShowHotkeyUnavailable(HotkeyGesture gesture) => ShowBalloon("Hotkey unavailable",
+        gesture.IsPermanent
+            ? $"{gesture.ToDisplayString()} is held by another app right now. Unstuck keeps trying and takes it as soon as it's free."
+            : $"{gesture.ToDisplayString()} is already used by another app. Pick another one in Settings.",
+        Forms.ToolTipIcon.Warning);
 
     /// <summary>"Ctrl+Alt+Break or Ctrl+Alt+U" (both permanent, UNS-T35), plus the user's own extra hotkey from
     /// the settings when there is one and it isn't already one of the two permanent chords.</summary>
@@ -62,7 +63,7 @@ public sealed class TrayIconService : IDisposable
         text += " or " + HotkeyGesture.BuiltInExtra.ToDisplayString();
         if (!hotkeyManager.BuiltInExtraActive) text += " (waiting - in use by another app)";
         if (HotkeyGesture.TryParse(settings.Load().HotkeyGesture, out var extra)
-            && extra != HotkeyGesture.BuiltIn && extra != HotkeyGesture.BuiltInExtra)
+            && !extra.IsPermanent)
             text += " or " + extra.ToDisplayString();
         return text;
     }

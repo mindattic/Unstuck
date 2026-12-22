@@ -4,7 +4,6 @@ using MindAttic.Vault.Settings.Manifest;
 using Unstuck.Core.Hotkeys;
 using Unstuck.Core.Recovery;
 using Unstuck.Core.Settings;
-using UnstuckTaskbar.Hotkeys;
 using UnstuckTaskbar.Tray;
 
 namespace UnstuckTaskbar;
@@ -46,7 +45,9 @@ public partial class App : Application
 
         hotkeyManager = new HotkeyManager();
         trayIcon = new TrayIconService(settingsService, hotkeyManager, runner, exePath);
-        hotkeyManager.HotkeyPressed += trayIcon.RunNow;
+        // The manager raises its events on its own threads; the tray belongs to this one.
+        hotkeyManager.HotkeyPressed += () => Dispatcher.BeginInvoke(trayIcon.RunNow);
+        hotkeyManager.RegistrationFailed += gesture => Dispatcher.BeginInvoke(() => trayIcon.ShowHotkeyUnavailable(gesture));
         hotkeyManager.RegisterBuiltIn(); // Ctrl+Alt+Break, always on
         hotkeyManager.RegisterBuiltInExtra(); // Ctrl+Alt+U, always on (UNS-T35)
 

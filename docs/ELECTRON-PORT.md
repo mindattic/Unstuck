@@ -139,7 +139,7 @@ accessible names; their kit `elementId`s are the texts in kebab case.
 
 | View | XAML lines | Notes |
 |---|---|---|
-| `UnstuckTaskbar/Hotkeys/HotkeyCaptureWindow.xaml` | 27 | the one window: "Set Alternate Hotkey" modal; one Screens task |
+| `UnstuckTaskbar/Hotkeys/HotkeyCaptureWindow.xaml` | 27 | the one window: "Set Alternate Hotkey" modal; done in UNS-T82: `src/Unstuck.Electron/src/renderer/pages/HotkeyCapturePage.tsx`, key names in `src/renderer/keys.ts`. Tab, Enter and Space without Ctrl, Alt or Win work the buttons instead of being captured |
 | `UnstuckTaskbar/App.xaml` | 11 | resources only; deleted with the WPF project |
 
 There is no MainWindow. The only window is the capture modal (`HotkeyCaptureWindow.xaml:4-6`): title

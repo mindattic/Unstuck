@@ -1,12 +1,18 @@
 import "@mindattic/electron-react/styles.css";
 import "@mindattic/electron-shell/styles.css";
-import { defineApp, mountApp } from "@mindattic/electron-shell";
+import { createBridge } from "@mindattic/electron-react";
+import { defineApp, ShellRoot } from "@mindattic/electron-shell";
+import { createRoot } from "react-dom/client";
 import contract from "../../contract";
-import { HomePage } from "./pages/HomePage";
+import { HotkeyCapturePage } from "./pages/HotkeyCapturePage";
 
-const app = defineApp({
-  name: "Unstuck",
-  pages: [{ id: "home", title: "Home", path: "/", component: HomePage }],
-});
+const app = defineApp({ name: "Unstuck" });
+const root = document.querySelector("#root");
+if (!root) throw new Error("index.html has no #root.");
 
-mountApp(app, "#root", { contract, role: "electron" });
+// The one window is a small modal, so the page fills it: no AppFrame (title bar, sidebar, status bar).
+createRoot(root).render(
+  <ShellRoot app={app} bridge={createBridge({ role: "electron" })} contract={contract}>
+    <HotkeyCapturePage />
+  </ShellRoot>,
+);

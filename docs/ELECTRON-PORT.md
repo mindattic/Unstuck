@@ -27,7 +27,7 @@ small modal. The recovery itself is `unstuck.ps1`; it does not change in the por
 | MindAttic Apps folder shortcut | `R:\Apps\MindAttic Apps\Unstuck.lnk` (target `R:\Apps\Unstuck\UnstuckTaskbar.exe`), written by `mindattic-agent-standard/shared/refresh-shortcuts.ps1` from run.ps1's `Exe` | the exe | kept: follows run.ps1's `Exe` on the next refresh |
 | Start Menu shortcut `MindAttic\UnstuckTaskbar.lnk` | written by the app itself, `UnstuckTaskbar/Startup/StartupRegistrar.cs:19`, `:41-56`; on disk `%APPDATA%\Microsoft\Windows\Start Menu\Programs\MindAttic\UnstuckTaskbar.lnk` | targets the running exe | repointed in this repo, Desktop integration feature: the UiHost keeps `StartupRegistrar` and points the link at `Unstuck.Electron.exe` (the process path Main passes in `UNSTUCK_APP_EXE`, not its own; unset in dev and ignored on a tour), once the page has connected, so `startupFailed` reaches it (UNS-T83) |
 | Legacy logon task `\MindAttic\UnstuckTaskbar\Logon` | `StartupRegistrar.cs:18`, `:27`, `:35-39`; `jobs.json:157` (`replaces`) | removed on every start | kept: the UiHost keeps the removal |
-| Recovery script's protected list | `unstuck.ps1:94` | process name `UnstuckTaskbar`, so a recovery never kills the tray app | repointed in this repo, Desktop integration feature: add `Unstuck.Electron` and `Unstuck.UiHost` (keep `UnstuckTaskbar` until WPF is deleted) |
+| Recovery script's protected list | `unstuck.ps1:94` | process name `UnstuckTaskbar`, so a recovery never kills the tray app | repointed in this repo, Desktop integration feature: `Unstuck.Electron` and `Unstuck.UiHost` added in UNS-T86 (keep `UnstuckTaskbar` until WPF is deleted) |
 | Script path | `UnstuckTaskbar/Recovery/UnstuckRunner.cs:54` | `unstuck.ps1` beside the exe (`AppContext.BaseDirectory`) | kept: the UiHost finds it beside `Unstuck.Electron.exe` (the deploy stage puts the payload there, run.ps1 PostBuild) |
 | Installer | `setup/Unstuck.iss:30`, `:53`, `:57`, `:60`, `:63`; `setup/build.ps1:7`, `:46` | publishes and starts `UnstuckTaskbar.exe`, Run key `Unstuck`, Start menu `Unstuck Tray` | repointed in this repo, Release feature (installer packs the Electron stage) |
 | Docs | `README.md`, `docs/tray-app.md:3`, `docs/overview.md:108`, `:114`, `docs/BIBLE.md:28`, `docs/RELEASE.md:25`, `install.bat:3` | the exe name | repointed in this repo, Release feature (docs) |
@@ -47,6 +47,10 @@ and the installer are all repointed.
 | `--write-settings-manifest` | `App.xaml.cs:25` (`SettingsManifestCommand.TryRun<TaskbarSettings>`), run by `run.ps1:63` | seeds `settings.json` defaults and writes `settings.manifest.json` so MindAttic Vault shows the Unstuck tab, then exits | kept: moves to `Unstuck.UiHost.exe`, headless, before Kestrel starts; run.ps1 PostBuild runs it there (Release feature) |
 
 The tray app takes no other arguments.
+
+`Unstuck.Electron.exe --tour` is new (`src/Unstuck.UiHost/Tour.cs`): a run answers with a canned result, no hotkey or
+shortcut is touched, Settings... only shows a notice, and the reports and settings are demo files in
+`%TEMP%\MindAttic\Unstuck.Tour`.
 
 ## Mutex, pipes, protocol, app bus, Vault
 

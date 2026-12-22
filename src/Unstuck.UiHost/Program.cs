@@ -10,26 +10,27 @@ using Unstuck.UiHost;
 // The deploy step's switch: seeds settings.json, writes the manifest MindAttic Vault shows, and exits without serving.
 if (SettingsManifestCommand.TryRun<TaskbarSettings>(args)) return;
 
-KeyImporter.ImportAppScopedFor(SettingsService.AppId);
+if (!Tour.IsOn) KeyImporter.ImportAppScopedFor(SettingsService.AppId);
 
 // No IdleExitAfter: the host stays as long as the tray does (docs/ELECTRON-PORT.md). It logs to MindAttic.Log as "Unstuck".
-// A tour (MINDATTIC_TOUR=1) shows the app and changes nothing on the machine.
-var tour = Environment.GetEnvironmentVariable("MINDATTIC_TOUR") == "1";
-var appExe = Environment.GetEnvironmentVariable(StartupOptions.AppExeVariable);
-
 var builder = WebApplication.CreateBuilder(args);
 builder.AddElectronHost(host =>
 {
     host.AppName = "Unstuck";
     host.SingleInstance = true;
 });
-builder.AddUnstuck(
-    new UnstuckRunner(ScriptLocator.Find(AppContext.BaseDirectory)),
-    new ReportFiles(UnstuckRunner.LastReportPath, UnstuckRunner.HistoryPath),
-    new WindowsDesktop(),
-    () => new Win32HotkeyRegistrar(),
-    new HotkeyPolicy(Register: !tour),
-    new StartupOptions(tour || string.IsNullOrEmpty(appExe) ? null : appExe, StartupRegistrar.Apply));
+if (Tour.IsOn) builder.AddUnstuckTour(Tour.DefaultFolder);
+else
+{
+    var appExe = Environment.GetEnvironmentVariable(StartupOptions.AppExeVariable);
+    builder.AddUnstuck(
+        new UnstuckRunner(ScriptLocator.Find(AppContext.BaseDirectory)),
+        new ReportFiles(UnstuckRunner.LastReportPath, UnstuckRunner.HistoryPath),
+        new WindowsDesktop(),
+        () => new Win32HotkeyRegistrar(),
+        new HotkeyPolicy(Register: true),
+        new StartupOptions(string.IsNullOrEmpty(appExe) ? null : appExe, StartupRegistrar.Apply));
+}
 
 var app = builder.Build();
 app.MapElectronHost();

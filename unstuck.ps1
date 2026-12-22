@@ -91,7 +91,7 @@ $protected = @(
     'ShellExperienceHost', 'SearchHost', 'TextInputHost', 'ApplicationFrameHost', 'SystemSettings',
     'LockApp', 'explorer', 'claude', 'node', 'WindowsTerminal', 'OpenConsole', 'conhost',
     'powershell', 'pwsh', 'bash', 'cmd', 'Code', 'devenv', 'MsMpEngCP', 'WmiPrvSE', 'dllhost',
-    'Taskmgr', 'UnstuckTaskbar', 'LogonUI', 'consent'
+    'Taskmgr', 'UnstuckTaskbar', 'Unstuck.Electron', 'Unstuck.UiHost', 'LogonUI', 'consent'
 )
 $overlayApps = @('Overwolf', 'OverwolfBrowser', 'GameOverlayUI', 'NVIDIA Overlay', 'GameBar', 'GameBarFTServer', 'DiscordHookHelper64', 'DiscordHookHelper')
 

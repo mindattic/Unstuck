@@ -167,14 +167,16 @@ the NUnit tests (`tests/`) and `e2e/capture.spec.ts` are written, not run, so no
 - **tour**: driven in `Unstuck.Electron.exe --tour` (UNS-T82 to UNS-T86), where the recovery, reports and settings are
   stand-ins and no hotkey is taken;
 - **deployed**: seen in the app in `R:\Apps\Unstuck`;
+- **backend**: the real UiHost with the deployed `unstuck.ps1`, driven over its socket on 2026-12-23 (UNS-T97) with temp
+  settings and reports, and every run forced to `-Check`;
 - **no**: not checked.
 
 | # | WPF behaviour | Where the Electron app does it | Checked in the real app |
 |---|---|---|---|
 | 1 | `Hotkey: <chords>`, grey, with "(waiting - in use by another app)" | `renderer/tray.ts` `trayMenu`, `chords`; state from `Unstuck.UiHost/HotkeysService.cs` | tour |
-| 2 | **Run Unstuck Now**, disabled during a run | `renderer/tray.ts` `RUNS`, `renderer/TrayMenu.tsx`; `Unstuck.UiHost/RecoveryService.cs` | tour (canned run); a real recovery: no |
+| 2 | **Run Unstuck Now**, disabled during a run | `renderer/tray.ts` `RUNS`, `renderer/TrayMenu.tsx`; `Unstuck.UiHost/RecoveryService.cs` | tour (canned run); backend: started, a second run refused, finished; a real recovery: no |
 | 3 | Run With: Check Only, Restart Explorer, Restart PowerToys, Close Overlay Apps, Everything | `renderer/tray.ts` `RUNS`; `Unstuck.UiHost/AppMethods.cs` `RecoveryRunAsync`; `Unstuck.Core/Recovery/UnstuckRunner.cs` `Switches` | the items: tour; a run from each: not recorded; a real recovery with each switch: no |
-| 4 | Show Last Report, Show History, enabled when the file exists, Notepad fallback | `renderer/TrayMenu.tsx`; `Unstuck.UiHost/ReportsStatePublisher.cs`, `AppMethods.cs` `ReportsOpenAsync`, `Desktop.cs` | the items: tour; opening a file: not recorded; the Notepad fallback: no |
+| 4 | Show Last Report, Show History, enabled when the file exists, Notepad fallback | `renderer/TrayMenu.tsx`; `Unstuck.UiHost/ReportsStatePublisher.cs`, `AppMethods.cs` `ReportsOpenAsync`, `Desktop.cs` | the items: tour; backend: the right file is opened, for both; the Notepad fallback: no |
 | 5 | Settings... opens Vault on this app's tab | `Unstuck.UiHost/AppMethods.cs` `SettingsOpenAsync`, `Desktop.cs` | tour (a notice instead of Vault); Vault opening: no |
 | 6 | Set Alternate Hotkey... | `renderer/TrayMenu.tsx` shows the modal, rows 23 to 25 | tour |
 | 7 | Clear Alternate Hotkey | `renderer/TrayMenu.tsx`; `Unstuck.UiHost/AppMethods.cs` `HotkeysClearAlternateAsync` | tour |
@@ -186,13 +188,13 @@ the NUnit tests (`tests/`) and `e2e/capture.spec.ts` are written, not run, so no
 | 13 | Balloon: Unstuck failed | `renderer/notices.ts` `recoveryFailed`; `Unstuck.UiHost/RecoveryService.cs` | no |
 | 14 | Balloon: Hotkey unavailable, for a permanent hotkey and for the user's own | `renderer/notices.ts` `hotkeyUnavailable`, `unavailableAtStart`; `Unstuck.UiHost/HotkeysService.cs` | the permanent ones, with the WPF app holding both; not seen on screen. The user's own: no |
 | 15 | Balloon: Start Menu shortcut failed | `renderer/notices.ts` `startupFailed`; `Unstuck.UiHost/StartupService.cs` | no |
-| 16 | Balloons: No report yet, Couldn't open the report | `Unstuck.UiHost/AppMethods.cs` `ReportsOpenAsync`; `renderer/notices.ts` `hostNotice` | no |
-| 17 | Balloon: MindAttic Vault isn't installed | `Unstuck.UiHost/AppMethods.cs` `SettingsOpenAsync`; `renderer/notices.ts` `hostNotice` | no |
+| 16 | Balloons: No report yet, Couldn't open the report | `Unstuck.UiHost/AppMethods.cs` `ReportsOpenAsync`; `renderer/notices.ts` `hostNotice` | backend: No report yet; Couldn't open the report: no |
+| 17 | Balloon: MindAttic Vault isn't installed | `Unstuck.UiHost/AppMethods.cs` `SettingsOpenAsync`; `renderer/notices.ts` `hostNotice` | backend |
 | 18 | Balloons: Alternate hotkey set, Alternate hotkey cleared | `Unstuck.UiHost/AppMethods.cs`; `renderer/notices.ts` `hostNotice` | tour, not seen on screen |
 | 19 | Ctrl+Alt+Break, always on, as Pause and as Cancel | `Unstuck.Core/Hotkeys/HotkeyManager.cs` `RegisterBuiltIn`, `Win32HotkeyRegistrar.cs` | deployed: held; a press that starts a recovery: no |
 | 20 | Ctrl+Alt+U, always on | `Unstuck.Core/Hotkeys/HotkeyManager.cs` `RegisterBuiltInExtra` | deployed: held; a press that starts a recovery: no |
 | 21 | A permanent hotkey another app holds is retried every 30 s | `Unstuck.Core/Hotkeys/HotkeyManager.cs` `RegisterPermanent` | deployed: both taken over from the WPF app |
-| 22 | The alternate hotkey from `settings.json`, applied when the file is saved, by Vault too | `Unstuck.UiHost/HotkeysService.cs`; `Unstuck.Core/Settings/SettingsApplier.cs` | saving and clearing: tour; registering it, a press and a save from Vault: no |
+| 22 | The alternate hotkey from `settings.json`, applied when the file is saved, by Vault too | `Unstuck.UiHost/HotkeysService.cs`; `Unstuck.Core/Settings/SettingsApplier.cs` | saving and clearing: tour; backend: Windows registers it, its `WM_HOTKEY` message starts the plain recovery, a save from outside the app swaps it; a physical press: no |
 | 23 | Capture modal: 380x180, centred, topmost, not in the taskbar, the chord in `#CapturedText` | `main/index.ts` (`window`), `renderer/pages/HotkeyCapturePage.tsx`, `renderer/keys.ts` | tour |
 | 24 | Capture modal: a bare key and a permanent hotkey show why in `#ErrorText`, and Set stays disabled | `Unstuck.UiHost/AppMethods.cs` `HotkeysValidateAsync`; `renderer/pages/HotkeyCapturePage.tsx` | tour |
 | 25 | Capture modal: Set saves, Cancel and Esc don't, and all three close it | `renderer/pages/HotkeyCapturePage.tsx`; `Unstuck.UiHost/AppMethods.cs` `HotkeysSetAlternateAsync` | tour: Set and Esc; Cancel: no |
@@ -213,8 +215,9 @@ Different from the WPF app:
 
 Open problems:
 
-- After Exit or a kill, `Unstuck.Electron.exe` can stay listed for over 2 minutes on a busy disk. A relaunch in that time
-  exits silently, and no app holds the hotkeys (note on UNS-T90).
+- After Exit or a kill, `Unstuck.Electron.exe` can stay listed for over 2 minutes on a busy disk. Since kit ed7f7a7
+  (M.COMP-T747) a relaunch in that time waits for it, up to 5 minutes, instead of exiting; killed and relaunched at once
+  in the deployed app, the hotkeys were back in 4 s.
 - Windows notifications are turned off for the owner's account, so no notification has been seen on screen.
 
 2026-12-23: the owner approved retiring the WPF app (UNS-T90) before this checklist was finished.

@@ -51,6 +51,31 @@ test("no other notification shows the window on a click", () => {
   for (const request of all) assert.equal(request.command, NO_ACTION);
 });
 
+test("a failed run and a failed shortcut show the reason", () => {
+  assert.deepEqual(recoveryFailed({ message: "Access denied." }), {
+    title: "Unstuck failed",
+    body: "Access denied.",
+    command: NO_ACTION,
+  });
+  assert.deepEqual(startupFailed({ message: "Access denied." }), {
+    title: "Start Menu shortcut failed",
+    body: "Access denied.",
+    command: NO_ACTION,
+  });
+});
+
+test("the host's own balloons keep their title and text", () => {
+  // Their texts are the UiHost's (AppMethods.cs), covered by tests/Unstuck.UiHost.Tests.
+  for (const [title, text, kind] of [
+    ["No report yet", "Nothing has been saved to last-run.txt yet.", "info"],
+    ["Couldn't open the report", "Access denied.", "warning"],
+    ["MindAttic Vault isn't installed", "Install MindAttic Vault to edit these settings.", "info"],
+    ["Alternate hotkey set", "Ctrl+Shift+F12 now runs recovery too.", "info"],
+    ["Alternate hotkey cleared", "Ctrl+Alt+Break and Ctrl+Alt+U still run recovery.", "info"],
+  ] as const)
+    assert.deepEqual(hostNotice({ title, text, kind }), { title, body: text, command: NO_ACTION });
+});
+
 test("hotkeys already taken at start are reported, each with its own advice", () => {
   const taken = unavailableAtStart({
     builtIn: hotkey("Ctrl+Alt+Break", false),

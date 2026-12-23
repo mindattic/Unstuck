@@ -1,8 +1,9 @@
 // The tray menu and tooltip from the host's state (UNS-T84). Run only when the owner asks (golden rule): npm test.
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import type { MenuItemModel } from "@mindattic/electron-bridge";
-import { RUNS, trayMenu, trayToolTip, type TrayState } from "../src/renderer/tray.ts";
+import { RUN_NOW, RUNS, trayMenu, trayToolTip, type TrayState } from "../src/renderer/tray.ts";
 
 const hotkey = (display: string, active = true) => ({ gesture: { settings: display, display }, active });
 const idle: TrayState = {
@@ -41,15 +42,44 @@ test("every WPF item is there, in order", () => {
   ]);
 });
 
-test("every run item has its options", () => {
+test("every item has its command, and every run item its options", () => {
+  const ids = (items: readonly MenuItemModel[]) =>
+    items.flatMap(({ label, id }): [string | undefined, string][] => (id === undefined ? [] : [[label, id]]));
   const menu = trayMenu(idle);
-  const items = [...menu, ...menu.flatMap((item) => item.submenu ?? [])];
-  for (const id of Object.keys(RUNS))
-    assert.ok(
-      items.some((item) => item.id === id),
-      id,
-    );
-  assert.deepEqual(RUNS.everything, { check: false, explorer: true, hooks: true, overlays: true });
+  const runWith = ids(menu.find((item) => item.label === "Run With")?.submenu ?? []);
+  assert.deepEqual(ids(menu.slice(1)), [
+    ["Run Unstuck Now", RUN_NOW],
+    ["Show Last Report", "show-last-report"],
+    ["Show History", "show-history"],
+    ["Settings...", "settings"],
+    ["Set Alternate Hotkey...", "set-alternate-hotkey"],
+    ["Clear Alternate Hotkey", "clear-alternate-hotkey"],
+  ]);
+  assert.equal(menu.at(-1)?.role, "quit");
+
+  const options = (check: boolean, explorer: boolean, hooks: boolean, overlays: boolean) => ({
+    check,
+    explorer,
+    hooks,
+    overlays,
+  });
+  assert.deepEqual(RUNS[RUN_NOW], options(false, false, false, false));
+  assert.deepEqual(
+    runWith.map(([label, id]) => [label, RUNS[id]]),
+    [
+      ["Check Only (change nothing)", options(true, false, false, false)],
+      ["Restart Explorer", options(false, true, false, false)],
+      ["Restart PowerToys (mouse hooks)", options(false, false, true, false)],
+      ["Close Overlay Apps", options(false, false, false, true)],
+      ["Everything", options(false, true, true, true)],
+    ],
+  );
+});
+
+test("a double-click on the icon sends Run Unstuck Now", async () => {
+  // Main names the command itself, before the page has sent its menu.
+  const main = await readFile(new URL("../src/main/index.ts", import.meta.url), "utf8");
+  assert.ok(main.includes(`doubleClick: "${RUN_NOW}"`));
 });
 
 test("a run disables the run items and changes the tooltip", () => {
@@ -61,10 +91,24 @@ test("a run disables the run items and changes the tooltip", () => {
   assert.equal(trayToolTip(idle), "Unstuck - Ctrl+Alt+Break or Ctrl+Alt+U runs recovery");
 });
 
+test("the label is grey, and Settings and Set Alternate Hotkey stay enabled during a run", () => {
+  const running: TrayState = { ...idle, recovery: { running: true, lastResult: null } };
+  assert.equal(trayMenu(idle)[0]?.enabled, false);
+  for (const label of ["Settings...", "Set Alternate Hotkey...", "Show Last Report"])
+    assert.equal(enabled(running, label), true, label);
+  assert.notEqual(enabled(running, "Exit"), false);
+});
+
 test("reports and Clear follow the state", () => {
   assert.equal(enabled(idle, "Show Last Report"), true);
   assert.equal(enabled(idle, "Show History"), false);
   assert.equal(enabled(idle, "Clear Alternate Hotkey"), false);
+  const none = {
+    ...idle,
+    reports: { lastReportPath: "", lastReportExists: false, historyPath: "", historyExists: true },
+  };
+  assert.equal(enabled(none, "Show Last Report"), false);
+  assert.equal(enabled(none, "Show History"), true);
 });
 
 test("a held permanent hotkey says it is waiting, and the tooltip is cut to 127 characters", () => {

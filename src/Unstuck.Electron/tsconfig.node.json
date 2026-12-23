@@ -4,5 +4,5 @@
     "noEmit": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["src/main", "src/preload", "test", "contract.ts"]
+  "include": ["src/main", "src/preload", "test", "e2e", "playwright.config.ts", "contract.ts"]
 }

@@ -23,8 +23,8 @@ small modal. The recovery itself is `unstuck.ps1`; it does not change in the por
 | Caller | Where | Uses | Verdict |
 |---|---|---|---|
 | MindAttic.Scheduler job `UnstuckTaskbar` | `MindAttic.Scheduler/jobs.json:150-158` | `"%MINDATTIC_RELEASE%Unstuck\UnstuckTaskbar.exe"` at logon, `keepRunning` | repointed in M.SCHD-T323 (command `Unstuck.Electron.exe`); the WPF exe still sits beside it during the parity window |
-| Run menu and deploy | `run.ps1:46-47` (`Exe`, `Plan` dotnet `UnstuckTaskbar.csproj`), `:48-55` (PreBuild finds the running `UnstuckTaskbar` process), `:60-64` (PostBuild runs it with `--write-settings-manifest` and restarts it) | the exe name and process name | repointed in this repo, Release feature: `Exe = 'Unstuck.Electron.exe'`, `.agent/publish.json` with `UnstuckTaskbar.csproj` in `beside`; the manifest switch moves to `Unstuck.UiHost.exe`. Done in UNS-T87: a redeploy starts again whichever tray app it stopped, and `ReleaseExe` keeps Run and the shortcut on `UnstuckTaskbar.exe` until the owner signs off |
-| MindAttic Apps folder shortcut | `R:\Apps\MindAttic Apps\Unstuck.lnk` (target `R:\Apps\Unstuck\UnstuckTaskbar.exe`), written by `mindattic-agent-standard/shared/refresh-shortcuts.ps1` from run.ps1's `ReleaseExe`, else `Exe` | the exe | kept: follows run.ps1: the Electron exe on the first refresh after `ReleaseExe` is removed (UNS-T87) |
+| Run menu and deploy | `run.ps1:46-47` (`Exe`, `Plan` dotnet `UnstuckTaskbar.csproj`), `:48-55` (PreBuild finds the running `UnstuckTaskbar` process), `:60-64` (PostBuild runs it with `--write-settings-manifest` and restarts it) | the exe name and process name | repointed in this repo, Release feature: `Exe = 'Unstuck.Electron.exe'`, `.agent/publish.json` with `UnstuckTaskbar.csproj` in `beside`; the manifest switch moves to `Unstuck.UiHost.exe`. Done in UNS-T87: a redeploy starts again whichever tray app it stopped; Run and the shortcut open `Unstuck.Electron.exe` |
+| MindAttic Apps folder shortcut | `R:\Apps\MindAttic Apps\Unstuck.lnk` (target `R:\Apps\Unstuck\UnstuckTaskbar.exe`), written by `mindattic-agent-standard/shared/refresh-shortcuts.ps1` from run.ps1's `ReleaseExe`, else `Exe` | the exe | kept: follows run.ps1, so it opens the Electron exe (UNS-T87) |
 | Start Menu shortcut `MindAttic\UnstuckTaskbar.lnk` | written by the app itself, `UnstuckTaskbar/Startup/StartupRegistrar.cs:19`, `:41-56`; on disk `%APPDATA%\Microsoft\Windows\Start Menu\Programs\MindAttic\UnstuckTaskbar.lnk` | targets the running exe | repointed in this repo, Desktop integration feature: the UiHost keeps `StartupRegistrar` and points the link at `Unstuck.Electron.exe` (the process path Main passes in `UNSTUCK_APP_EXE`, not its own; unset in dev and ignored on a tour), once the page has connected, so `startupFailed` reaches it (UNS-T83) |
 | Legacy logon task `\MindAttic\UnstuckTaskbar\Logon` | `StartupRegistrar.cs:18`, `:27`, `:35-39`; `jobs.json:157` (`replaces`) | removed on every start | kept: the UiHost keeps the removal |
 | Recovery script's protected list | `unstuck.ps1:94` | process name `UnstuckTaskbar`, so a recovery never kills the tray app | repointed in this repo, Desktop integration feature: `Unstuck.Electron` and `Unstuck.UiHost` added in UNS-T86 (keep `UnstuckTaskbar` until WPF is deleted) |
@@ -152,3 +152,66 @@ There is no MainWindow. The only window is the capture modal (`HotkeyCaptureWind
 `Set Alternate Hotkey`, `width: 380`, `height: 180`, not resizable (so `minWidth: 380`, `minHeight: 180`), centred on
 the screen, topmost, not in the taskbar. That is the `createApp({ window })` size; the window stays hidden until
 Set Alternate Hotkey... opens it, closing it hides it, and a second launch shows nothing (the kit's tray-app mode).
+
+## Parity
+
+What the WPF tray app did, and where the Electron app does it, read from the code on 2026-12-23 (UNS-T89). Paths are
+under `src/`; `renderer/` and `main/` are in `src/Unstuck.Electron/src/`. The unit tests (`src/Unstuck.Electron/test`),
+the NUnit tests (`tests/`) and `e2e/capture.spec.ts` are written, not run, so none of them counts as a check.
+
+"Checked in the real app" means:
+
+- **tour**: driven in `Unstuck.Electron.exe --tour` (UNS-T82 to UNS-T86), where the recovery, reports and settings are
+  stand-ins and no hotkey is taken;
+- **deployed**: seen in the app in `R:\Apps\Unstuck`;
+- **no**: not checked.
+
+| # | WPF behaviour | Where the Electron app does it | Checked in the real app |
+|---|---|---|---|
+| 1 | `Hotkey: <chords>`, grey, with "(waiting - in use by another app)" | `renderer/tray.ts` `trayMenu`, `chords`; state from `Unstuck.UiHost/HotkeysService.cs` | tour |
+| 2 | **Run Unstuck Now**, disabled during a run | `renderer/tray.ts` `RUNS`, `renderer/TrayMenu.tsx`; `Unstuck.UiHost/RecoveryService.cs` | tour (canned run); a real recovery: no |
+| 3 | Run With: Check Only, Restart Explorer, Restart PowerToys, Close Overlay Apps, Everything | `renderer/tray.ts` `RUNS`; `Unstuck.UiHost/AppMethods.cs` `RecoveryRunAsync`; `Unstuck.Core/Recovery/UnstuckRunner.cs` `Switches` | the items: tour; a run from each: not recorded; a real recovery with each switch: no |
+| 4 | Show Last Report, Show History, enabled when the file exists, Notepad fallback | `renderer/TrayMenu.tsx`; `Unstuck.UiHost/ReportsStatePublisher.cs`, `AppMethods.cs` `ReportsOpenAsync`, `Desktop.cs` | the items: tour; opening a file: not recorded; the Notepad fallback: no |
+| 5 | Settings... opens Vault on this app's tab | `Unstuck.UiHost/AppMethods.cs` `SettingsOpenAsync`, `Desktop.cs` | tour (a notice instead of Vault); Vault opening: no |
+| 6 | Set Alternate Hotkey... | `renderer/TrayMenu.tsx` shows the modal, rows 23 to 25 | tour |
+| 7 | Clear Alternate Hotkey | `renderer/TrayMenu.tsx`; `Unstuck.UiHost/AppMethods.cs` `HotkeysClearAlternateAsync` | tour |
+| 8 | Exit | `renderer/tray.ts` (`role: "quit"`), the kit's quit, which stops the UiHost | tour and deployed; the process can stay listed, see below |
+| 9 | Tray icon | `main/index.ts` (`logo.ico`, copied by `Unstuck.Electron/mindattic-electron.config.js`) | not by eye |
+| 10 | Tooltip: the chords, or "running recovery...", cut to 127 characters | `renderer/tray.ts` `trayToolTip` | tour |
+| 11 | Double-click runs the recovery; a single click does nothing | `main/index.ts` (`doubleClick`), `renderer/TrayMenu.tsx`; a hidden window is not shown on a click (kit) | no |
+| 12 | Balloon: a run's summary, "Unstuck" or "Unstuck (check only)"; a click opens the report | `renderer/notices.ts` `recoveryFinished`, `renderer/NoticeHost.tsx` | tour, not seen on screen |
+| 13 | Balloon: Unstuck failed | `renderer/notices.ts` `recoveryFailed`; `Unstuck.UiHost/RecoveryService.cs` | no |
+| 14 | Balloon: Hotkey unavailable, for a permanent hotkey and for the user's own | `renderer/notices.ts` `hotkeyUnavailable`, `unavailableAtStart`; `Unstuck.UiHost/HotkeysService.cs` | the permanent ones, with the WPF app holding both; not seen on screen. The user's own: no |
+| 15 | Balloon: Start Menu shortcut failed | `renderer/notices.ts` `startupFailed`; `Unstuck.UiHost/StartupService.cs` | no |
+| 16 | Balloons: No report yet, Couldn't open the report | `Unstuck.UiHost/AppMethods.cs` `ReportsOpenAsync`; `renderer/notices.ts` `hostNotice` | no |
+| 17 | Balloon: MindAttic Vault isn't installed | `Unstuck.UiHost/AppMethods.cs` `SettingsOpenAsync`; `renderer/notices.ts` `hostNotice` | no |
+| 18 | Balloons: Alternate hotkey set, Alternate hotkey cleared | `Unstuck.UiHost/AppMethods.cs`; `renderer/notices.ts` `hostNotice` | tour, not seen on screen |
+| 19 | Ctrl+Alt+Break, always on, as Pause and as Cancel | `Unstuck.Core/Hotkeys/HotkeyManager.cs` `RegisterBuiltIn`, `Win32HotkeyRegistrar.cs` | deployed: held; a press that starts a recovery: no |
+| 20 | Ctrl+Alt+U, always on | `Unstuck.Core/Hotkeys/HotkeyManager.cs` `RegisterBuiltInExtra` | deployed: held; a press that starts a recovery: no |
+| 21 | A permanent hotkey another app holds is retried every 30 s | `Unstuck.Core/Hotkeys/HotkeyManager.cs` `RegisterPermanent` | deployed: both taken over from the WPF app |
+| 22 | The alternate hotkey from `settings.json`, applied when the file is saved, by Vault too | `Unstuck.UiHost/HotkeysService.cs`; `Unstuck.Core/Settings/SettingsApplier.cs` | saving and clearing: tour; registering it, a press and a save from Vault: no |
+| 23 | Capture modal: 380x180, centred, topmost, not in the taskbar, the chord in `#CapturedText` | `main/index.ts` (`window`), `renderer/pages/HotkeyCapturePage.tsx`, `renderer/keys.ts` | tour |
+| 24 | Capture modal: a bare key and a permanent hotkey show why in `#ErrorText`, and Set stays disabled | `Unstuck.UiHost/AppMethods.cs` `HotkeysValidateAsync`; `renderer/pages/HotkeyCapturePage.tsx` | tour |
+| 25 | Capture modal: Set saves, Cancel and Esc don't, and all three close it | `renderer/pages/HotkeyCapturePage.tsx`; `Unstuck.UiHost/AppMethods.cs` `HotkeysSetAlternateAsync` | tour: Set and Esc; Cancel: no |
+| 26 | Start Menu shortcut `MindAttic\UnstuckTaskbar.lnk`, and the legacy logon task removed | `Unstuck.UiHost/StartupService.cs`; `Unstuck.Core/Startup/StartupRegistrar.cs` | deployed: the shortcut; removing the task: no |
+| 27 | Started at logon and kept running | `MindAttic.Scheduler/jobs.json`, job `UnstuckTaskbar` | deployed: the job starts it, at priority 5; an actual sign-in: no |
+| 28 | A recovery never kills the tray app | `unstuck.ps1` `$protected`: `Unstuck.Electron`, `Unstuck.UiHost` | no |
+| 29 | One instance; a second launch exits quietly | the kit's single-instance lock; `Unstuck.UiHost/Program.cs` (`SingleInstance`) | tour |
+| 30 | `--write-settings-manifest` | `Unstuck.UiHost/Program.cs`, run by `run.ps1` PostBuild | deployed: every redeploy runs it and fails if it does |
+
+Different from the WPF app:
+
+- **Clear Alternate Hotkey** is greyed out when the saved `HotkeyGesture` can't be read or is a permanent hotkey
+  (`HotkeysService.SetAlternate`); WPF let it be cleared. Such a value takes no hotkey; Vault or the file can clear it.
+- **Shift+Tab, Shift+Enter and Shift+Space** can't be captured as the alternate hotkey: they work the modal's buttons
+  (`BUTTON_KEYS` in `HotkeyCapturePage.tsx`). They can still be typed in Vault.
+- A notification has no info, warning or error icon, so a run that needs attention shows it only in its text.
+- **Run Unstuck Now** isn't bold.
+
+Open problems:
+
+- After Exit or a kill, `Unstuck.Electron.exe` can stay listed for over 2 minutes on a busy disk. A relaunch in that time
+  exits silently, and no app holds the hotkeys (note on UNS-T90).
+- Windows notifications are turned off for the owner's account, so no notification has been seen on screen.
+
+2026-12-23: the owner approved retiring the WPF app (UNS-T90) before this checklist was finished.

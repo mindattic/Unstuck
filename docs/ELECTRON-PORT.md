@@ -164,7 +164,7 @@ the NUnit tests (`tests/`) and `e2e/capture.spec.ts` are written, not run, so no
 
 "Checked in the real app" means:
 
-- **tour**: driven in `Unstuck.Electron.exe --tour` (UNS-T82 to UNS-T86), where the recovery, reports and settings are
+- **tour**: driven in `Unstuck.Electron.exe --tour` (UNS-T82 to UNS-T86, and again on kit ed7f7a7 in UNS-T98), where the recovery, reports and settings are
   stand-ins and no hotkey is taken;
 - **deployed**: seen in the app in `R:\Apps\Unstuck`;
 - **backend**: the real UiHost with the deployed `unstuck.ps1`, driven over its socket on 2026-12-23 (UNS-T97) with temp
@@ -175,7 +175,7 @@ the NUnit tests (`tests/`) and `e2e/capture.spec.ts` are written, not run, so no
 |---|---|---|---|
 | 1 | `Hotkey: <chords>`, grey, with "(waiting - in use by another app)" | `renderer/tray.ts` `trayMenu`, `chords`; state from `Unstuck.UiHost/HotkeysService.cs` | tour |
 | 2 | **Run Unstuck Now**, disabled during a run | `renderer/tray.ts` `RUNS`, `renderer/TrayMenu.tsx`; `Unstuck.UiHost/RecoveryService.cs` | tour (canned run); backend: started, a second run refused, finished; a real recovery: no |
-| 3 | Run With: Check Only, Restart Explorer, Restart PowerToys, Close Overlay Apps, Everything | `renderer/tray.ts` `RUNS`; `Unstuck.UiHost/AppMethods.cs` `RecoveryRunAsync`; `Unstuck.Core/Recovery/UnstuckRunner.cs` `Switches` | the items: tour; a run from each: not recorded; a real recovery with each switch: no |
+| 3 | Run With: Check Only, Restart Explorer, Restart PowerToys, Close Overlay Apps, Everything | `renderer/tray.ts` `RUNS`; `Unstuck.UiHost/AppMethods.cs` `RecoveryRunAsync`; `Unstuck.Core/Recovery/UnstuckRunner.cs` `Switches` | the items: tour; each sends its own switches: tour; a real recovery with each switch: no |
 | 4 | Show Last Report, Show History, enabled when the file exists, Notepad fallback | `renderer/TrayMenu.tsx`; `Unstuck.UiHost/ReportsStatePublisher.cs`, `AppMethods.cs` `ReportsOpenAsync`, `Desktop.cs` | the items: tour; backend: the right file is opened, for both; the Notepad fallback: no |
 | 5 | Settings... opens Vault on this app's tab | `Unstuck.UiHost/AppMethods.cs` `SettingsOpenAsync`, `Desktop.cs` | tour (a notice instead of Vault); Vault opening: no |
 | 6 | Set Alternate Hotkey... | `renderer/TrayMenu.tsx` shows the modal, rows 23 to 25 | tour |
@@ -183,7 +183,7 @@ the NUnit tests (`tests/`) and `e2e/capture.spec.ts` are written, not run, so no
 | 8 | Exit | `renderer/tray.ts` (`role: "quit"`), the kit's quit, which stops the UiHost | tour and deployed; the process can stay listed, see below |
 | 9 | Tray icon | `main/index.ts` (`logo.ico`, copied by `Unstuck.Electron/mindattic-electron.config.js`) | not by eye |
 | 10 | Tooltip: the chords, or "running recovery...", cut to 127 characters | `renderer/tray.ts` `trayToolTip` | tour |
-| 11 | Double-click runs the recovery; a single click does nothing | `main/index.ts` (`doubleClick`), `renderer/TrayMenu.tsx`; a hidden window is not shown on a click (kit) | no |
+| 11 | Double-click runs the recovery; a single click does nothing | `main/index.ts` (`doubleClick`), `renderer/TrayMenu.tsx`; a hidden window is not shown on a click (kit) | tour (the icon's events raised in Main, not a mouse) |
 | 12 | Balloon: a run's summary, "Unstuck" or "Unstuck (check only)"; a click opens the report | `renderer/notices.ts` `recoveryFinished`, `renderer/NoticeHost.tsx` | tour, not seen on screen |
 | 13 | Balloon: Unstuck failed | `renderer/notices.ts` `recoveryFailed`; `Unstuck.UiHost/RecoveryService.cs` | no |
 | 14 | Balloon: Hotkey unavailable, for a permanent hotkey and for the user's own | `renderer/notices.ts` `hotkeyUnavailable`, `unavailableAtStart`; `Unstuck.UiHost/HotkeysService.cs` | the permanent ones, with the WPF app holding both; not seen on screen. The user's own: no |
@@ -197,7 +197,7 @@ the NUnit tests (`tests/`) and `e2e/capture.spec.ts` are written, not run, so no
 | 22 | The alternate hotkey from `settings.json`, applied when the file is saved, by Vault too | `Unstuck.UiHost/HotkeysService.cs`; `Unstuck.Core/Settings/SettingsApplier.cs` | saving and clearing: tour; backend: Windows registers it, its `WM_HOTKEY` message starts the plain recovery, a save from outside the app swaps it; a physical press: no |
 | 23 | Capture modal: 380x180, centred, topmost, not in the taskbar, the chord in `#CapturedText` | `main/index.ts` (`window`), `renderer/pages/HotkeyCapturePage.tsx`, `renderer/keys.ts` | tour |
 | 24 | Capture modal: a bare key and a permanent hotkey show why in `#ErrorText`, and Set stays disabled | `Unstuck.UiHost/AppMethods.cs` `HotkeysValidateAsync`; `renderer/pages/HotkeyCapturePage.tsx` | tour |
-| 25 | Capture modal: Set saves, Cancel and Esc don't, and all three close it | `renderer/pages/HotkeyCapturePage.tsx`; `Unstuck.UiHost/AppMethods.cs` `HotkeysSetAlternateAsync` | tour: Set and Esc; Cancel: no |
+| 25 | Capture modal: Set saves, Cancel and Esc don't, and all three close it | `renderer/pages/HotkeyCapturePage.tsx`; `Unstuck.UiHost/AppMethods.cs` `HotkeysSetAlternateAsync` | tour |
 | 26 | Start Menu shortcut `MindAttic\UnstuckTaskbar.lnk`, and the legacy logon task removed | `Unstuck.UiHost/StartupService.cs`; `Unstuck.Core/Startup/StartupRegistrar.cs` | deployed: the shortcut; removing the task: no |
 | 27 | Started at logon and kept running | `MindAttic.Scheduler/jobs.json`, job `UnstuckTaskbar` | deployed: the job starts it, at priority 5; an actual sign-in: no |
 | 28 | A recovery never kills the tray app | `unstuck.ps1` `$protected`: `Unstuck.Electron`, `Unstuck.UiHost` | no |

@@ -1,7 +1,6 @@
 import { defineContract, t } from "@mindattic/electron-bridge/contract";
 
-// Every call, state path and event the WPF tray app (UnstuckTaskbar/Tray/TrayIconService.cs,
-// Hotkeys/HotkeyCaptureWindow.xaml.cs, App.xaml.cs) uses, served by Unstuck.UiHost. The recovery (unstuck.ps1 through
+// Every call, state path and event the tray app uses, served by Unstuck.UiHost. The recovery (unstuck.ps1 through
 // UnstuckRunner), the global hotkeys (RegisterHotKey), the settings file and Vault stay in .NET; the tooltip text,
 // the menu's enabled states and the capture modal's display are the renderer's.
 

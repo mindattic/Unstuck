@@ -15,6 +15,9 @@ Searched: every repo under `D:\Projects\MindAttic` (`bin`, `obj`, `node_modules`
 `R:\Apps`, the Desktop and the Start Menu, Auto.GamePlay's TourGroup, MindAttic.Scheduler's `jobs.json` and the
 `%APPDATA%` / `%LOCALAPPDATA%` `MindAttic` folders.
 
+**Done 2026-12-23 (UNS-T90):** the WPF app and its tests are deleted, and nothing builds, deploys or starts
+`UnstuckTaskbar.exe`. Its paths and lines below are as of commit 0e4cf75; what it said about a parity window is over.
+
 Unstuck is a tray app: it has no main window, only a tray icon with a menu, global hotkeys, balloon tips and one
 small modal. The recovery itself is `unstuck.ps1`; it does not change in the port.
 

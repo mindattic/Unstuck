@@ -67,7 +67,7 @@ it on anyone's machine. v3 is released; the finished product is v3 running only 
 #### F4.1 Everything points at R: — UNS-T41 — MS-75
 - **No file names C:\Apps\Unstuck** — UNS-T38 — built. Evidence: 27bdd92; the installer keeps its v1 cleanup of the old folder.
   Acceptance: Given the repo outside `artifacts/`, when searched, then nothing names `C:\Apps\Unstuck`
-  (`docs/tray-app.md`, `UnstuckTaskbar/Recovery/UnstuckRunner.cs` and the BIBLE today).
+  (`docs/tray-app.md`, `src/Unstuck.Core/Recovery/UnstuckRunner.cs` and the BIBLE today).
 #### F4.2 No C: install left — UNS-T42 — MS-75
 - **Delete the old install** — UNS-T39 — built. Evidence: folder deleted 2026-11-30, noted on the ticket.
   Acceptance: `C:\Apps\Unstuck` does not exist, and Ctrl+Alt+U still shows the recovery report.
@@ -79,8 +79,8 @@ it on anyone's machine. v3 is released; the finished product is v3 running only 
 - Whole-number releases, tag `v<N>`.
 
 ## 6. Interfaces and dependencies
-Platform concerns it uses (`docs/ECOSYSTEM.md`): settings — **MindAttic.Vault** (tray settings); scheduled jobs — **MindAttic.Scheduler** (logon start); UI controls — **MindAttic.Components** (WPF); shipping — the shared run menu (`run.ps1` to R:).
-- **MindAttic.Vault** (tray settings), **MindAttic.Scheduler** (logon start), **MindAttic.Components.Wpf**.
+Platform concerns it uses (`docs/ECOSYSTEM.md`): settings — **MindAttic.Vault** (tray settings); scheduled jobs — **MindAttic.Scheduler** (logon start); UI controls — **MindAttic.Components** (Electron); shipping — the shared run menu (`run.ps1` to R:).
+- **MindAttic.Vault** (tray settings), **MindAttic.Scheduler** (logon start), **MindAttic.Components.Electron.Host** and the Electron kit.
 - The `/unstuck` command in every MindAttic CLI runs the same script.
 
 ## 7. Release sequence

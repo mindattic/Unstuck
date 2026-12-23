@@ -21,8 +21,8 @@ hung or runaway processes and restarts a hung Explorer, with a tray app and two 
   owner's sign-off (check 3).
 
 ## 3. Done when (acceptance checks)
-1. build — the UnstuckTaskbar solution builds clean on main.
-2. exists — `R:\Apps\Unstuck\Unstuck.Electron.exe` and `UnstuckTaskbar.exe` beside it, and `C:\Apps\Unstuck` does not exist.
+1. build — `Unstuck.slnx` builds clean on main.
+2. exists — `R:\Apps\Unstuck\Unstuck.Electron.exe`, with no `UnstuckTaskbar.exe` beside it, and `C:\Apps\Unstuck` does not exist.
 3. signoff — the owner presses Ctrl+Alt+U and the recovery report appears.
 
 ## 4. Epics, in priority order

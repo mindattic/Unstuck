@@ -17,20 +17,17 @@ It also removes the `UnstuckTaskbar.exe` that older versions installed. If anoth
 (MindAttic.Scheduler's, for example), the installer leaves that one running, says so, and doesn't start its own.
 
 **From source** (developers): run `install.bat` in the repo root. It needs the .NET 10 SDK, Node.js and the
-MindAttic packages, and builds both tray apps, `Unstuck.Electron.exe` and `UnstuckTaskbar.exe`, flat into
-`R:\Apps\Unstuck` (the Release folder, MAT-T550) with the recovery script beside them. The hotkeys are off while it
-builds: it stops the tray app first and starts the same one again afterwards, if one was running. `run.bat` in the repo
+MindAttic packages, and builds the tray app, `Unstuck.Electron.exe`, flat into
+`R:\Apps\Unstuck` (the Release folder, MAT-T550) with the recovery script beside it. The hotkeys are off while it
+builds: it stops the tray app first and starts it again afterwards, if it was running. `run.bat` in the repo
 root opens the full menu: *[1] Run*, *[2] Redeploy* (*21* is Redeploy, then Run).
 
 Only one copy of the tray app runs at a time. With MindAttic.Scheduler installed, its `UnstuckTaskbar` job starts
 the app at sign-in, and the installer doesn't add its own sign-in entry. Older versions registered their own
 `\MindAttic\UnstuckTaskbar\Logon` task; the app now deletes it when it starts, so the two don't compete.
 
-**Two builds, one at a time.** While the tray app moves to Electron ([ELECTRON-PORT.md](ELECTRON-PORT.md)), don't run
-`UnstuckTaskbar.exe` and `Unstuck.Electron.exe` (or its `Unstuck.UiHost.exe`) together: both take the same hotkeys, so the
-second one to start reports them unavailable and waits until the first one exits. `Unstuck.Electron.exe` is
-the one in daily use: *Run*, the shortcuts and the sign-in job all start it. To go back, exit it from its menu and start
-`UnstuckTaskbar.exe` from the same folder.
+**Restarting it.** After you exit the app, Windows can take a minute or more to remove its process on a busy disk. If you
+start it again before then, it waits for that and then opens; the hotkeys are off meanwhile.
 
 ## The hotkeys: Ctrl+Alt+Break and Ctrl+Alt+U
 
@@ -76,8 +73,8 @@ Without MindAttic Vault, edit `%LOCALAPPDATA%\MindAttic\UnstuckTaskbar\settings.
 | Clear Alternate Hotkey | Removes the extra hotkey (grayed out when none is set). |
 | Exit | Closes the tray app and frees the hotkeys. |
 
-After each run, a balloon sums up what was done. **Click the balloon to open the full report.** A warning balloon
-means something needs you, for example a gamepad button or key that is still held.
+After each run, a balloon sums up what was done. **Click the balloon to open the full report.** Its text says
+so when something needs you, for example a gamepad button or key that is still held.
 
 Runs can't overlap: pressing the hotkey repeatedly while a run is in progress, or within 2 seconds of the last one,
 does nothing. A run that takes longer than 90 seconds is stopped.

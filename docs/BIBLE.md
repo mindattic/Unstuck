@@ -32,11 +32,10 @@ Get a Windows desktop working again when clicks stop doing anything, in about th
 ```
 ### 4.1 Projects and files
 - `unstuck.ps1` — the recovery itself; `unstuck.bat` — double-clickable wrapper.
-- `src/Unstuck.Core` — the WPF-free logic (recovery runner, settings, hotkeys, startup) both UIs share; `tests/Unstuck.Core.Tests` — NUnit tests.
-- `src/Unstuck.Electron` — the tray app (`Unstuck.Electron.exe`), backend `src/Unstuck.UiHost`; in daily use since UNS-T87.
-- `UnstuckTaskbar` — the WPF tray app it replaces, kept beside it until UNS-T90 (WPF + WinForms tray icon) with global hotkeys; `UnstuckTaskbar.Tests` — NUnit tests.
+- `src/Unstuck.Core` — the logic behind the tray app (recovery runner, settings, hotkeys, startup); `tests/Unstuck.Core.Tests` — NUnit tests.
+- `src/Unstuck.Electron` — the tray app (`Unstuck.Electron.exe`), backend `src/Unstuck.UiHost`; it replaced the WPF `UnstuckTaskbar` (removed in UNS-T90), whose name the settings folder, the Start Menu link and the Scheduler job keep.
 - `setup/Unstuck.iss` — Inno Setup per-user installer (`Unstuck-Setup-v<N>.exe`).
-- `run.ps1` — shared run menu deploying one flat Release build to `R:\Apps\Unstuck` (MAT-T550): `Unstuck.Electron.exe` with `UnstuckTaskbar.exe` beside it (`.agent/publish.json`).
+- `run.ps1` — shared run menu deploying one flat Release build to `R:\Apps\Unstuck` (MAT-T550): `Unstuck.Electron.exe` (`.agent/publish.json`).
 ### 4.2 The nouns
 Stuck input, hung app, runaway process, shell, mouse hook, report.
 ### 4.3 The verbs

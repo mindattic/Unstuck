@@ -127,7 +127,7 @@ breaks a full-screen app's hold on input. [Troubleshooting](troubleshooting.md) 
 
 - Windows 10 or 11 with Windows PowerShell 5.1, which every Windows install already has.
 - To build from source only: the [.NET 10 SDK](https://dotnet.microsoft.com/download) and Node.js to build it, and the MindAttic
-  NuGet packages (`MindAttic.Vault`, `MindAttic.Components.Wpf`), which resolve from `C:\LocalNuGet` (see
+  NuGet packages (`MindAttic.Vault`, `MindAttic.Components.Electron.Host`), which resolve from `C:\LocalNuGet` (see
   `NuGet.config`).
 
 Admin rights aren't needed. Run elevated, it still only touches your own session.
@@ -141,9 +141,9 @@ setup/                 Windows installer (Unstuck.iss), build.ps1 and release.ps
 run.ps1 / run.bat      the run menu: build and deploy to R:\Apps\Unstuck, run the deployed copy
 install.bat            build-from-source install (run.ps1 -Redeploy)
 commands/unstuck.md    the /unstuck Claude Code command
-src/Unstuck.Electron/  the tray app's Electron version; src/Unstuck.UiHost is its backend
-UnstuckTaskbar/        tray app (WPF, .NET 10): hotkey, menu, balloon summaries
-UnstuckTaskbar.Tests/  NUnit tests for the tray app
+src/Unstuck.Electron/  the tray app (Electron): menu, notifications, the hotkey window
+src/Unstuck.UiHost/    its .NET backend: hotkeys, the recovery, settings; the logic is in src/Unstuck.Core
+tests/                 NUnit tests for both
 docs/                  articles published to the GitHub Pages site
 ```
 

@@ -54,9 +54,7 @@ public sealed class UnstuckRunner : IRecoveryRunner
     public bool IsRunning => running;
 
     /// <summary>
-    /// UnstuckTaskbar.exe only ever runs from a deployed location (the installer's folder, or
-    /// <c>R:\Apps\Unstuck\</c>, the Release folder), where the installer or run.ps1 places unstuck.ps1
-    /// alongside it — so no source-repo fallback is needed.
+    /// <c>unstuck.ps1</c> beside the running program. The UiHost passes its own path instead (ScriptLocator).
     /// </summary>
     public static string DefaultScriptPath => Path.Combine(AppContext.BaseDirectory, "unstuck.ps1");
 

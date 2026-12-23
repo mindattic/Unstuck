@@ -2,11 +2,9 @@
   <Folder Name="/src/">
     <Project Path="src/Unstuck.Core/Unstuck.Core.csproj" />
     <Project Path="src/Unstuck.UiHost/Unstuck.UiHost.csproj" />
-    <Project Path="UnstuckTaskbar/UnstuckTaskbar.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Unstuck.Core.Tests/Unstuck.Core.Tests.csproj" />
     <Project Path="tests/Unstuck.UiHost.Tests/Unstuck.UiHost.Tests.csproj" />
-    <Project Path="UnstuckTaskbar.Tests/UnstuckTaskbar.Tests.csproj" />
   </Folder>
 </Solution>

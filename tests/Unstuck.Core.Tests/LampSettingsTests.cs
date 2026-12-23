@@ -1,5 +1,4 @@
 using System.IO;
-using System.Reflection;
 using MindAttic.Vault.Launch;
 using MindAttic.Vault.Paths;
 using MindAttic.Vault.Settings;
@@ -7,9 +6,8 @@ using MindAttic.Vault.Settings.Manifest;
 using NUnit.Framework;
 using Unstuck.Core.Hotkeys;
 using Unstuck.Core.Settings;
-using UnstuckTaskbar.Tray;
 
-namespace UnstuckTaskbar.Tests;
+namespace Unstuck.Core.Tests;
 
 /// <summary>LAMP (UNS-T17): settings described for MindAttic.Vault.Desktop, one end-to-end test per setting.</summary>
 [NonParallelizable]
@@ -148,18 +146,6 @@ public class LampSettingsTests
             Assert.That(fake.Sent, Is.EqualTo(new[] { "--app UnstuckTaskbar" }));
         }
         finally { VaultSettings.Launcher = original; }
-
-        Assert.That(typeof(TrayIconService).GetMethod("OpenSettings"), Is.Not.Null);
-    }
-
-    [Test]
-    public void OldSettingsUi_IsGone()
-    {
-        var asm = typeof(TrayIconService).Assembly;
-        Assert.That(asm.GetType("UnstuckTaskbar.Hotkeys.HotkeyCaptureDialog"), Is.Null);
-        var flags = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
-        Assert.That(typeof(TrayIconService).GetMethod("ChangeHotkey", flags), Is.Null);
-        Assert.That(typeof(TrayIconService).GetMethod("ToggleStartWithWindows", flags), Is.Null);
     }
 
     private sealed class FakeLauncher : IVaultDesktopLauncher

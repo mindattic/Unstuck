@@ -105,9 +105,7 @@ In short: **`unstuck` fixes, `install`/`run` installs.**
 After installing, the install folder (`%LOCALAPPDATA%\Programs\Unstuck\` from the installer, `R:\Apps\Unstuck\` from source) contains:
 
 - `unstuck.ps1`: the installed copy of the recovery.
-- `UnstuckTaskbar.exe`: the WPF tray app, the one an installer build runs.
-- `Unstuck.Electron.exe` (its backend is `resources\backend\Unstuck.UiHost.exe`), from a source install only: the
-  Electron tray app, the one a source install runs.
+- `Unstuck.Electron.exe`: the tray app. Its backend is `resources\backend\Unstuck.UiHost.exe`.
 - `unstuck.bat`, which the **Unstuck** Start menu and desktop shortcuts run.
 - `commands\unstuck.md`, from a source install only: the `/unstuck` command.
 
@@ -157,10 +155,10 @@ Releases are whole numbers: v1, v2, v3. From a clean `main`:
 powershell -ExecutionPolicy Bypass -File setup\release.ps1 -Ticket UNS-T<n>
 ```
 
-It bumps `<Version>` in `UnstuckTaskbar.csproj` to the next whole number, builds `Unstuck-Setup-vN.exe` with
+It bumps `<Version>` in `Directory.Build.props` to the next whole number, builds `Unstuck-Setup-vN.exe` with
 [Inno Setup 6](https://jrsoftware.org/isinfo.php) (`winget install JRSoftware.InnoSetup`), tags `vN`, pushes, and
-publishes the GitHub release. `setup\build.ps1` builds the installer without releasing. Builds run locally because
-the MindAttic packages restore from `C:\LocalNuGet`.
+publishes the GitHub release. `setup\build.ps1` builds the installer without releasing; [RELEASE.md](RELEASE.md#installer)
+says what goes into it. Builds run locally because the MindAttic packages restore from `C:\LocalNuGet`.
 
 ## Documentation
 

@@ -41,7 +41,18 @@ One epic: v3 is shipped; the cutover is the only remaining system.
 - Ctrl+Alt+Break and Ctrl+Alt+U hotkeys (c3727f3, UNS-T35); tray hotkey capture (3c4b943, UNS-T34).
 - Shared run menu; Debug and Release exes on R: (1322fbb, MAT-T303).
 
-## 7. Decision record
+## 7. How the installer is built {#installer}
+`setup\build.ps1` builds `artifacts\installer\Unstuck-Setup-v<N>.exe` (`-Out` puts it elsewhere); `setup\release.ps1` calls it.
+- **Version:** `<N>` is the major of `<Version>` in `Directory.Build.props`, which every .NET project in the repo inherits.
+- **Stage:** `Publish-Electron` in MindAttic.Agency's `deploy-lib.ps1`, the function a redeploy uses, builds
+  `Unstuck.Electron.exe` with its self-contained `resources\backend\Unstuck.UiHost.exe`; `unstuck.ps1`, `unstuck.bat` and
+  `logo.ico` go beside the exe. The WPF `UnstuckTaskbar.exe` is not in it.
+- **Installer:** Inno Setup 6 packs the stage with `setup\Unstuck.iss`. The Run key `Unstuck`, the Start menu's *Unstuck
+  Tray* and the launch at the end all name `Unstuck.Electron.exe`; there is no Run key when MindAttic.Scheduler starts the app.
+- **Over an older version:** it stops `Unstuck.Electron`, `Unstuck.UiHost` and `UnstuckTaskbar`, waits up to 4 minutes until
+  Windows has removed them, and deletes the old `UnstuckTaskbar.exe`. If one is still there, it says so and replaces no files.
+
+## 8. Decision record
 - 2026-11-27 — charter drafted from README/docs/code/tickets; Legion vote: Approve, unanimous among voters that answered (plurality quorum reached), no dissent (9 of 9).
 - Triage: 3 open → done 0, duplicate 0, wont-do 1, kept 2 (UNS-T38 reworded: run menu landed in 1322fbb, C: paths remain; UNS-T39), new 0.
 - 2026-11-30 — MAT-T360 consolidation (MAT-T394): 5 open → done 0, superseded 0, wont-do 0, kept 5. Spec: built 9, active 2, next milestones 0 — MS-75 is the finished product. Permanent rejections moved to docs/SPEC.md §2.2.

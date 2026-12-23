@@ -1,6 +1,6 @@
 # Tray app
 
-`Unstuck.Electron.exe` (`UnstuckTaskbar.exe` in an installer build) is a small app that runs in the notification area. It runs the recovery when you press a
+`Unstuck.Electron.exe` is a small app that runs in the notification area. It runs the recovery when you press a
 global hotkey or double-click its icon, so you don't need a working mouse or an open terminal. It has no window of
 its own.
 
@@ -10,6 +10,11 @@ Download **`Unstuck-Setup-v<N>.exe`** from the [latest release](https://github.c
 and run it. It installs per user into `%LOCALAPPDATA%\Programs\Unstuck` (no admin rights, no .NET needed), adds
 *Unstuck*, *Unstuck (check only)* and *Unstuck Tray* to the Start menu and an *Unstuck* desktop shortcut, makes the
 tray app start when you sign in, and starts it. Run a newer installer over the old one to update.
+
+An update stops the running tray app first and waits until Windows has removed it, which can take a few minutes on a
+busy disk; the hotkeys are off meanwhile. If it's still there after 4 minutes, the installer says so and replaces no files.
+It also removes the `UnstuckTaskbar.exe` that older versions installed. If another copy of Unstuck has started by the end
+(MindAttic.Scheduler's, for example), the installer leaves that one running, says so, and doesn't start its own.
 
 **From source** (developers): run `install.bat` in the repo root. It needs the .NET 10 SDK, Node.js and the
 MindAttic packages, and builds both tray apps, `Unstuck.Electron.exe` and `UnstuckTaskbar.exe`, flat into

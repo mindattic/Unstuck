@@ -4,8 +4,8 @@
     Releases the next whole-number version of Unstuck (v2, v3, v4...) with its installer on GitHub Releases.
 
 .DESCRIPTION
-    1. Picks the version: the csproj's current major if it was never tagged, otherwise one past the highest vN tag.
-    2. If that's a bump, sets <Version> in UnstuckTaskbar.csproj to N.0.0 and commits "Release vN (<Ticket>)".
+    1. Picks the version: Directory.Build.props' current major if it was never tagged, otherwise one past the highest vN tag.
+    2. If that's a bump, sets <Version> in Directory.Build.props to N.0.0 and commits "Release vN (<Ticket>)".
     3. Builds Unstuck-Setup-vN.exe (setup\build.ps1).
     4. Tags vN, pushes main and the tag, and creates the GitHub release with the installer attached.
 
@@ -28,7 +28,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$proj = Join-Path $root 'UnstuckTaskbar\UnstuckTaskbar.csproj'
+$props = Join-Path $root 'Directory.Build.props'
 $repo = 'mindattic/Unstuck'
 
 function Invoke-Git {
@@ -44,7 +44,7 @@ $branch = Invoke-Git rev-parse --abbrev-ref HEAD
 if ($branch -ne 'main') { throw "Release from main (you are on $branch)." }
 try { Invoke-Git fetch --tags --quiet | Out-Null } catch { Write-Host '  Offline: using local tags.' -ForegroundColor Yellow }
 
-$current = [int](([xml](Get-Content $proj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1).Split('.')[0]
+$current = [int](([xml](Get-Content $props)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1).Split('.')[0]
 $released = @(Invoke-Git tag --list 'v*' | Where-Object { $_ -match '^v(\d+)$' } | ForEach-Object { [int]$_.Substring(1) })
 $n = if (($released -notcontains $current) -and -not ($released | Where-Object { $_ -ge $current })) { $current }
      else { [Math]::Max($current, ($released | Measure-Object -Maximum).Maximum) + 1 }
@@ -54,9 +54,9 @@ if ($Dry) { return }
 
 if ($n -ne $current) {
     if (-not $Ticket) { throw "Releasing $tag bumps the version; pass -Ticket <ID> for the commit." }
-    $text = [IO.File]::ReadAllText($proj)
+    $text = [IO.File]::ReadAllText($props)
     $text = [regex]::Replace($text, '<Version>[^<]*</Version>', "<Version>$n.0.0</Version>")
-    [IO.File]::WriteAllText($proj, $text)
+    [IO.File]::WriteAllText($props, $text)
     Invoke-Git commit -am "Release $tag ($Ticket)" | Out-Null
 }
 

@@ -105,15 +105,15 @@ In short: **`unstuck` fixes, `install`/`run` installs.**
 After installing, the install folder (`%LOCALAPPDATA%\Programs\Unstuck\` from the installer, `R:\Apps\Unstuck\` from source) contains:
 
 - `unstuck.ps1`: the installed copy of the recovery.
-- `UnstuckTaskbar.exe`: the tray app.
+- `UnstuckTaskbar.exe`: the WPF tray app, the one an installer build runs.
 - `Unstuck.Electron.exe` (its backend is `resources\backend\Unstuck.UiHost.exe`), from a source install only: the
-  tray app's Electron version, which replaces `UnstuckTaskbar.exe` once it is signed off.
+  Electron tray app, the one a source install runs.
 - `unstuck.bat`, which the **Unstuck** Start menu and desktop shortcuts run.
 - `commands\unstuck.md`, from a source install only: the `/unstuck` command.
 
 ## Other ways to run it
 
-- **Tray app and global hotkeys.** `UnstuckTaskbar.exe` sits in the notification area and runs the recovery when
+- **Tray app and global hotkeys.** The tray app sits in the notification area and runs the recovery when
   you press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Break</kbd>, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd>, or double-click the icon. Its menu also has *Check only*, *Restart Explorer* and the other
   options, plus the last report, plus setting your own extra hotkey straight from the menu. See [Tray app](tray-app.md).
 - **Claude Code.** `/unstuck`, `/unstuck check`, `/unstuck hooks`, `/unstuck overlays` and `/unstuck explorer`

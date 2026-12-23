@@ -7,8 +7,7 @@
     The installer, not the recovery: unstuck.ps1 is the recovery itself, and unstuck.bat runs it with no install.
     run.bat beside this file (Write-RunBat) opens the same menu on a double-click; install.bat runs Redeploy.
     Everything else lives in MindAttic.Agency\shared\deploy-lib.ps1's Invoke-AppRun:
-      [1] Run       the deployed tray app, started the way a double-click would start it: the WPF UnstuckTaskbar.exe
-                    until the Electron app is signed off (ReleaseExe below)
+      [1] Run       the deployed tray app, started the way a double-click would start it: Unstuck.Electron.exe
       [2] Redeploy  build Release and deploy it flat to <Release folder>\Unstuck (R:\Apps\Unstuck, MAT-T550):
                     Unstuck.Electron.exe with its UiHost in resources\backend\, UnstuckTaskbar.exe beside it (.agent\publish.json),
                     and the payload: unstuck.ps1, unstuck.bat, logo.ico and commands\
@@ -55,11 +54,11 @@ function Get-UnstuckProcess([string]$Folder) {
 
 function Get-RunningTray([string]$Folder) {
     <# The exe name of the tray app running from $Folder in this desktop session, or $null. A --tour isn't one: it takes
-       no hotkeys. If both run, it's the WPF app, until Electron is signed off. #>
+       no hotkeys. If both run, it's the Electron app. #>
     $mySession = (Get-Process -Id $PID).SessionId
     $names = @(Get-UnstuckProcess $Folder | Where-Object {
         $_.SessionId -eq $mySession -and $_.Name -ne 'Unstuck.UiHost.exe' -and $_.CommandLine -notmatch '\s--(type=|tour\b)' } | ForEach-Object Name)
-    foreach ($n in 'UnstuckTaskbar.exe', 'Unstuck.Electron.exe') { if ($names -contains $n) { return $n } }
+    foreach ($n in 'Unstuck.Electron.exe', 'UnstuckTaskbar.exe') { if ($names -contains $n) { return $n } }
 }
 
 function Start-StoppedTray([string]$Folder) {
@@ -76,8 +75,6 @@ function Start-StoppedTray([string]$Folder) {
 
 $Override = @{
     Exe        = 'Unstuck.Electron.exe'
-    # Until the owner signs off the Electron app, Run and the "MindAttic Apps" shortcut open the WPF app. Then remove this.
-    ReleaseExe = 'UnstuckTaskbar.exe'
     PreBuild   = {
         param($Config, $Out)
         $target = $Out -replace '\.staging$', ''

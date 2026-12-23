@@ -25,7 +25,7 @@ Get a Windows desktop working again when clicks stop doing anything, in about th
 
 ## 4. Architecture canon {#UNS-§4}
 ```
- hotkey / tray menu ─► UnstuckTaskbar.exe (tray app) ─► unstuck.ps1 (the recovery)
+ hotkey / tray menu ─► Unstuck.Electron.exe (tray app) ─► unstuck.ps1 (the recovery)
  unstuck.bat ─────────────────────────────────────────►      │
  /unstuck command ────────────────────────────────────►      ▼
                                        %LOCALAPPDATA%\MindAttic\Unstuck\last-run.txt, history.log
@@ -33,8 +33,8 @@ Get a Windows desktop working again when clicks stop doing anything, in about th
 ### 4.1 Projects and files
 - `unstuck.ps1` — the recovery itself; `unstuck.bat` — double-clickable wrapper.
 - `src/Unstuck.Core` — the WPF-free logic (recovery runner, settings, hotkeys, startup) both UIs share; `tests/Unstuck.Core.Tests` — NUnit tests.
-- `src/Unstuck.Electron` — the tray app's Electron version (`Unstuck.Electron.exe`), backend `src/Unstuck.UiHost`; replaces `UnstuckTaskbar` once signed off.
-- `UnstuckTaskbar` — tray app (WPF + WinForms tray icon) with global hotkeys; `UnstuckTaskbar.Tests` — NUnit tests.
+- `src/Unstuck.Electron` — the tray app (`Unstuck.Electron.exe`), backend `src/Unstuck.UiHost`; in daily use since UNS-T87.
+- `UnstuckTaskbar` — the WPF tray app it replaces, kept beside it until UNS-T90 (WPF + WinForms tray icon) with global hotkeys; `UnstuckTaskbar.Tests` — NUnit tests.
 - `setup/Unstuck.iss` — Inno Setup per-user installer (`Unstuck-Setup-v<N>.exe`).
 - `run.ps1` — shared run menu deploying one flat Release build to `R:\Apps\Unstuck` (MAT-T550): `Unstuck.Electron.exe` with `UnstuckTaskbar.exe` beside it (`.agent/publish.json`).
 ### 4.2 The nouns

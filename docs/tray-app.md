@@ -1,6 +1,6 @@
 # Tray app
 
-`UnstuckTaskbar.exe` is a small app that runs in the notification area. It runs the recovery when you press a
+`Unstuck.Electron.exe` (`UnstuckTaskbar.exe` in an installer build) is a small app that runs in the notification area. It runs the recovery when you press a
 global hotkey or double-click its icon, so you don't need a working mouse or an open terminal. It has no window of
 its own.
 
@@ -23,8 +23,9 @@ the app at sign-in, and the installer doesn't add its own sign-in entry. Older v
 
 **Two builds, one at a time.** While the tray app moves to Electron ([ELECTRON-PORT.md](ELECTRON-PORT.md)), don't run
 `UnstuckTaskbar.exe` and `Unstuck.Electron.exe` (or its `Unstuck.UiHost.exe`) together: both take the same hotkeys, so the
-second one to start reports them unavailable and waits until the first one exits. `UnstuckTaskbar.exe` stays the one
-in daily use until the Electron app is signed off: *Run*, the shortcuts and the sign-in job all start it.
+second one to start reports them unavailable and waits until the first one exits. `Unstuck.Electron.exe` is
+the one in daily use: *Run*, the shortcuts and the sign-in job all start it. To go back, exit it from its menu and start
+`UnstuckTaskbar.exe` from the same folder.
 
 ## The hotkeys: Ctrl+Alt+Break and Ctrl+Alt+U
 
